@@ -66,3 +66,70 @@
 > *"Now that we're set up, let's see what a typical Monday looks like..."*
 
 ---
+
+## Act 1: Software Engineer (~10 min)
+
+> *"It's Monday morning. Brad is getting ready for standup. Instead of context-switching between GitHub, Outlook, and Teams, he stays in the terminal."*
+
+### Scenario 1: PR & Code Review Context
+
+#### Query 1: "What PRs need my review?"
+
+🎯 **Goal:** Show GitHub MCP integration — pull request awareness in the terminal  
+💬 **Talking Point:** "Copilot CLI pulls from GitHub MCP — same data as github.com but right in your flow. No browser tab needed."  
+⌨️ **Command:**
+
+> What PRs need my review?
+
+📋 **Expected:** GitHub MCP returns a list of open PRs where you are a requested reviewer, with titles, authors, and repo names  
+🔑 **For Executives:** Developer workflow stays in one place — no context switching to GitHub.com
+
+#### Query 2: "Any discussion about the auth refactor PR?" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show WorkIQ + GitHub MCP working together — bridging code and communication  
+💬 **Talking Point:** "Here's the magic — WorkIQ bridges the gap between your code and your communication. The decision context that lives in emails and Teams chats is now accessible alongside your PRs."  
+⌨️ **Command:**
+
+> Were there any emails or Teams messages about the auth refactor PR? <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns relevant email threads and Teams messages that mention the PR topic, with summaries  
+🔑 **For Executives:** Decision context that lives in communication is now accessible alongside code — no more "what did we agree on?"
+
+#### Query 3: "Summarize what I worked on last week"
+
+🎯 **Goal:** Show both MCPs auto-orchestrating for standup prep  
+💬 **Talking Point:** "Standup prep in 30 seconds. Both MCPs work together automatically — Copilot CLI decides which tool to call based on the question."  
+⌨️ **Command:**
+
+> Summarize what I worked on last week
+
+📋 **Expected:** Combined response with GitHub activity (commits, PRs merged/reviewed) and M365 activity (meetings attended, emails sent) from WorkIQ  
+🔑 **For Executives:** Standup prep drops from 30 minutes to 30 seconds
+
+### Scenario 2: Meeting-Informed Development
+
+#### Query 4: "What did we decide about the database migration?" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show meeting transcripts as a queryable knowledge base  
+💬 **Talking Point:** "Ever had that feeling — 'I know we discussed this, but I can't remember the decision'? WorkIQ makes your meetings queryable. The transcript is searchable, the decisions are extractable."  
+⌨️ **Command:**
+
+> What did we decide in Friday's architecture review about the database migration? <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns relevant meeting transcript excerpts with the specific decision points highlighted  
+🔑 **For Executives:** Meeting decisions become institutional memory, not tribal knowledge
+
+#### Query 5: "Action items assigned to me"
+
+🎯 **Goal:** Show action item extraction from meeting context  
+💬 **Talking Point:** "Action items that would otherwise get lost in meeting notes — surfaced right where you're about to start coding."  
+⌨️ **Command:**
+
+> Are there any action items from that meeting assigned to me?
+
+📋 **Expected:** WorkIQ extracts and lists action items from the referenced meeting, filtered to the current user  
+🔑 **For Executives:** Action items don't fall through the cracks
+
+> 💼 **Executive Summary:** *"Your developers spend 30–60 minutes per day context-switching between tools to piece together what they should work on. This reduces that to under 5 minutes — and it's all in the same terminal where they'll write the code."*
+
+---
