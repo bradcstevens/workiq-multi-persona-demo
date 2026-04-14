@@ -200,3 +200,72 @@
 > 💼 **Executive Summary:** *"Product managers spend hours synthesizing information from email, meetings, and documents. WorkIQ reduces that to natural language queries — the same tool your developers already use."*
 
 ---
+
+## Act 3: Agent Developer (~10 min)
+
+> *"In the afternoon, Brad switches to building. He's been asked to create an internal agent that helps the team answer onboarding questions. Instead of starting from scratch, he uses Copilot CLI to scaffold and WorkIQ to inform the agent's design."*
+
+> 🔀 **Transition:** *"So far we've used Copilot CLI + WorkIQ as consumers of information — querying M365 data to make better decisions. But what if we could build agents that automate these workflows? That's where Agent Development comes in."*
+
+### Scenario 1: Requirements Gathering via WorkIQ
+
+#### Query 1: "Onboarding pain points" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show WorkIQ as a requirements mining tool — turning real conversations into agent design input  
+💬 **Talking Point:** "Instead of guessing what the agent should do, we mine real conversations for requirements. WorkIQ turns institutional knowledge into agent design input."  
+⌨️ **Command:**
+
+> What pain points has the team raised about onboarding new engineers? Check emails and meeting notes. <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ surfaces pain points, common questions, and recurring themes from actual communications  
+🔑 **For Executives:** Agent design grounded in real user needs, not assumptions
+
+#### Query 2: "Existing deployment docs" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show document discovery as a knowledge base building step  
+💬 **Talking Point:** "Before building, we find what already exists. These documents become the agent's knowledge base — no need to recreate what's already written."  
+⌨️ **Command:**
+
+> Find any existing documentation or runbooks about our deployment process <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns a list of relevant documents from SharePoint/OneDrive with titles and locations  
+🔑 **For Executives:** Existing documentation becomes an agent's knowledge base automatically
+
+### Scenario 2: Agent Scaffolding with Copilot CLI
+
+#### Action 3: Scaffold a declarative agent
+
+🎯 **Goal:** Show Copilot CLI's ability to generate agent project structure from a natural language description  
+💬 **Talking Point:** "We tell Copilot CLI what we want, and it generates the full agent project — manifest, instructions, and configuration. No boilerplate by hand."  
+⌨️ **Command:**
+
+> Create a declarative agent that helps engineers with onboarding questions. It should have access to our SharePoint documentation.
+
+📋 **Expected:** Copilot CLI creates agent project files including manifest, instructions file, and plugin configuration  
+🔑 **For Executives:** Agent development goes from days to minutes
+
+#### Action 4: Refine agent instructions with WorkIQ context <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show the feedback loop — WorkIQ provides context, Copilot CLI uses it to improve the agent  
+💬 **Talking Point:** "Now we use WorkIQ to pull the actual FAQ questions new hires asked in Teams, and feed those into the agent's instructions to make it more useful."  
+⌨️ **Command:**
+
+> What questions do new engineers most commonly ask in the #onboarding Teams channel? Use those to improve the agent's instructions. <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ retrieves common questions, then Copilot CLI updates the agent's instruction file to address them  
+🔑 **For Executives:** Agents learn from your organization's real conversations
+
+#### Action 5: Review the generated agent
+
+🎯 **Goal:** Show the complete agent output and close the loop  
+💬 **Talking Point:** "The full agent was built without leaving the terminal — requirements from WorkIQ, scaffolding from Copilot CLI, refinement from both. This is the agent development loop."  
+⌨️ **Command:**
+
+> Show me the agent files we just created and summarize what the agent can do
+
+📋 **Expected:** Copilot CLI displays the generated agent manifest and instructions, with a summary of capabilities  
+🔑 **For Executives:** Full agent lifecycle — from requirements to working prototype — in one terminal session
+
+> 💡 **Key Insight:** *"WorkIQ isn't just a query tool — it's a knowledge pipeline for agent development. Your M365 data (meetings, emails, docs) becomes training material and context for AI agents. The same platform that helps you query information helps you build things that query information."*
+
+---
