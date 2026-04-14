@@ -269,3 +269,29 @@
 > 💡 **Key Insight:** *"WorkIQ isn't just a query tool — it's a knowledge pipeline for agent development. Your M365 data (meetings, emails, docs) becomes training material and context for AI agents. The same platform that helps you query information helps you build things that query information."*
 
 ---
+
+## Epilogue: Recap (~2 min)
+
+> *"Let's step back and look at what we just did."*
+
+### What We Demonstrated
+
+| Persona | Key Capability | MCP Used |
+|---------|---------------|----------|
+| **Software Engineer** | PR context + meeting decisions without leaving the terminal | GitHub MCP + WorkIQ |
+| **Product Manager** | Queryable inbox, meeting summaries, cross-surface doc search | WorkIQ |
+| **Agent Developer** | Requirements mining + agent scaffolding from M365 data | WorkIQ + Copilot CLI |
+
+### The Common Thread
+
+> *"The common thread: **WorkIQ MCP turns Microsoft 365 into a queryable knowledge base**, and **GitHub MCP brings your code context alongside it**. Together in Copilot CLI, they eliminate context-switching across every role."*
+
+### Next Steps
+
+1. **Try it yourself** — This runbook is yours. Adapt the queries to your tenant and walk through it
+2. **Setup guide** — [WorkIQ MCP GitHub repo](https://github.com/microsoft/work-iq-mcp) has full setup documentation
+3. **Go deeper** — We can schedule a follow-up session focused on your specific workflows and use cases
+
+---
+
+*Built with GitHub Copilot CLI + WorkIQ MCP*
