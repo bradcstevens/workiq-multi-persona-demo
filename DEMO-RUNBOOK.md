@@ -133,3 +133,70 @@
 > 💼 **Executive Summary:** *"Your developers spend 30–60 minutes per day context-switching between tools to piece together what they should work on. This reduces that to under 5 minutes — and it's all in the same terminal where they'll write the code."*
 
 ---
+
+## Act 2: Product Manager (~10 min)
+
+> *"After standup, Brad puts on his PM hat. He needs to prepare for sprint planning and follow up on stakeholder requests. The same tool that helped with code context now helps with product context."*
+
+### Scenario 1: Stakeholder Intelligence
+
+#### Query 1: "Customer feedback from this past week" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show WorkIQ as a queryable inbox — turning email chaos into structured insight  
+💬 **Talking Point:** "PMs live in email. WorkIQ turns your inbox from a firehose into a queryable database. No more scrolling through hundreds of threads."  
+⌨️ **Command:**
+
+> What feature requests or feedback came in from customers this past week via email? <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns summarized email threads containing customer feedback, grouped by theme  
+🔑 **For Executives:** Product signal from email is no longer buried — it's queryable
+
+#### Query 2: "Product strategy meeting decisions" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show meeting summary extraction for PM workflows  
+💬 **Talking Point:** "Meeting summaries are available instantly — no waiting for someone to write up notes. And you can drill into specific topics."  
+⌨️ **Command:**
+
+> Summarize the key decisions from the product strategy meeting last Thursday <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns a structured summary of decisions, owners, and follow-ups from the meeting  
+🔑 **For Executives:** Meeting ROI goes up — decisions are captured and retrievable
+
+#### Query 3: "Find Q3 roadmap documents" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show cross-surface document search (SharePoint, OneDrive, Teams files)  
+💬 **Talking Point:** "Documents scattered across SharePoint, OneDrive, Teams — WorkIQ finds them all. One query, every surface."  
+⌨️ **Command:**
+
+> What files in SharePoint or OneDrive are related to the Q3 roadmap? <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ returns a list of relevant files across M365 surfaces with titles, locations, and last-modified dates  
+🔑 **For Executives:** No more "where did we put that document?" — every M365 surface is searchable
+
+### Scenario 2: Cross-Functional Alignment
+
+#### Query 4: "Mobile app launch status" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show status aggregation across communication channels  
+💬 **Talking Point:** "Status updates are scattered across Teams, email, and chat. WorkIQ synthesizes them. Instead of asking 'hey, where are we on X?' — just query it."  
+⌨️ **Command:**
+
+> What's the latest status on the mobile app launch? Check emails and Teams messages. <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ aggregates recent communications about the topic and presents a synthesized status summary  
+🔑 **For Executives:** Cross-functional status is always up to date — no more status meetings about status
+
+#### Query 5: "Key contributors to API redesign" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show communication pattern analysis for stakeholder mapping  
+💬 **Talking Point:** "Know who to loop in, who's already informed, and who the key decision-makers are — all derived from actual communication patterns."  
+⌨️ **Command:**
+
+> Who has been most involved in discussions about the API redesign? <!-- CUSTOMIZE -->
+
+📋 **Expected:** WorkIQ identifies people who have been active in communications about the topic, with context on their involvement  
+🔑 **For Executives:** Stakeholder mapping from real data, not assumptions
+
+> 💼 **Executive Summary:** *"Product managers spend hours synthesizing information from email, meetings, and documents. WorkIQ reduces that to natural language queries — the same tool your developers already use."*
+
+---
