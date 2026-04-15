@@ -1,10 +1,9 @@
 # WorkIQ Multi-Persona Demo
 
-A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across three personas:
+A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across two personas:
 
 1. **Software Engineer** — PR context, meeting-informed development
-2. **Product Manager** — Stakeholder intelligence, cross-functional alignment
-3. **Agent Developer** — Requirements mining, agent scaffolding
+2. **Product Manager** — Multi-tool orchestration (WorkIQ + GitHub Issues + GitHub PRs + Figma)
 
 ## Quick Start
 
@@ -18,7 +17,7 @@ A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across thre
 - GitHub Copilot CLI installed and authenticated
 - WorkIQ MCP available (EULA not yet accepted — the demo walks through this)
 - Access to a Microsoft 365 tenant with email, calendar, Teams, and SharePoint data
-- A GitHub repository with open PRs (for the SWE scenario)
+- A GitHub repository with open PRs and issues (for SWE and PM scenarios)
 
 ## Structure
 
@@ -26,8 +25,7 @@ A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across thre
 |---------|----------|---------|
 | Prologue: Setup | ~5 min | — |
 | Act 1 | ~10 min | Software Engineer |
-| Act 2 | ~10 min | Product Manager |
-| Act 3 | ~10 min | Agent Developer |
+| Act 2 | ~15 min | Product Manager |
 | Epilogue | ~2 min | — |
 
 ## Links

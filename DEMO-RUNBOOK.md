@@ -1,6 +1,6 @@
 # A Day with Copilot CLI + WorkIQ
 
-> **Guided Demo Runbook** — WorkIQ MCP + GitHub Copilot CLI across Software Engineering, Product Management, and Agent Development
+> **Guided Demo Runbook** — WorkIQ MCP + GitHub Copilot CLI across Software Engineering and Product Management
 
 ---
 
@@ -9,10 +9,10 @@
 | Item | Detail |
 |------|--------|
 | **Audience** | Mixed (technical leaders + developers) |
-| **Duration** | 30–45 minutes |
-| **Prerequisites** | GitHub Copilot CLI installed, WorkIQ MCP available, M365 tenant access, GitHub repo with open PRs |
+| **Duration** | 30–35 minutes |
+| **Prerequisites** | GitHub Copilot CLI installed, WorkIQ MCP available, M365 tenant access, GitHub repo with open PRs/issues |
 | **Data** | Live queries against your M365 tenant |
-| **MCPs Used** | WorkIQ MCP (M365 data) + GitHub MCP (code/PRs) |
+| **MCPs Used** | WorkIQ MCP (M365 data) + GitHub MCP (issues/PRs/code) |
 
 **Before the demo:**
 - Search for `<!-- CUSTOMIZE -->` markers and adapt queries to your tenant data
@@ -134,139 +134,85 @@
 
 ---
 
-## Act 2: Product Manager (~10 min)
+## Act 2: Product Manager (~15 min)
 
-> *"After standup, Brad puts on his PM hat. He needs to prepare for sprint planning and follow up on stakeholder requests. The same tool that helped with code context now helps with product context."*
+> *"After standup, Brad puts on his PM hat. Unlike Act 1 where we queried one tool at a time, now we'll see Copilot CLI orchestrate across multiple tools — WorkIQ, GitHub Issues, GitHub PRs, and code — to do real product management work."*
 
-### Scenario 1: Stakeholder Intelligence
+### Scenario 1: Meeting → Epic & Stories (WorkIQ + GitHub Issues)
 
-#### Query 1: "Customer feedback from this past week" <!-- CUSTOMIZE -->
+> 🔀 **Transition:** *"A PM's most common pain: great decisions happen in meetings, but they never make it into the backlog. Let's fix that."*
 
-🎯 **Goal:** Show WorkIQ as a queryable inbox — turning email chaos into structured insight  
-💬 **Talking Point:** "PMs live in email. WorkIQ turns your inbox from a firehose into a queryable database. No more scrolling through hundreds of threads."  
+#### Query 1: "Summarize the product planning meeting" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Use WorkIQ to extract structured decisions and feature requests from a meeting  
+💬 **Talking Point:** "First, we pull the key decisions and feature requests from last week's product meeting. WorkIQ searches the meeting transcript and gives us actionable summaries."  
 ⌨️ **Command:**
 
-> What feature requests or feedback came in from customers this past week via email? <!-- CUSTOMIZE -->
+> Summarize the key decisions and feature requests from last week's product planning meeting <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns summarized email threads containing customer feedback, grouped by theme  
-🔑 **For Executives:** Product signal from email is no longer buried — it's queryable
+📋 **Expected:** WorkIQ returns a structured summary with decisions, feature requests, and owners from the meeting transcript  
+🔑 **For Executives:** Meeting decisions are captured and structured automatically — no manual note-taking required
 
-#### Query 2: "Product strategy meeting decisions" <!-- CUSTOMIZE -->
+#### Action 2: "Create an Epic and user stories from the meeting" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show meeting summary extraction for PM workflows  
-💬 **Talking Point:** "Meeting summaries are available instantly — no waiting for someone to write up notes. And you can drill into specific topics."  
+🎯 **Goal:** Show Copilot CLI using WorkIQ output to create GitHub Issues — multiple MCPs orchestrating together  
+💬 **Talking Point:** "Now here's the magic — we take those meeting decisions and ask Copilot CLI to create a GitHub Epic and break it into user stories. It uses the meeting context from WorkIQ and creates the issues in GitHub. Two MCPs, one command."  
 ⌨️ **Command:**
 
-> Summarize the key decisions from the product strategy meeting last Thursday <!-- CUSTOMIZE -->
+> Based on the meeting decisions above, create a GitHub Epic issue in our repo summarizing the key feature decisions. Break it into 3-4 user stories with acceptance criteria. <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns a structured summary of decisions, owners, and follow-ups from the meeting  
-🔑 **For Executives:** Meeting ROI goes up — decisions are captured and retrievable
+📋 **Expected:** Copilot CLI creates a GitHub Epic issue and linked user story issues, with titles, descriptions, and acceptance criteria derived from the meeting summary  
+🔑 **For Executives:** Meeting notes → actionable backlog in 60 seconds. No copy-paste, no manual ticket creation.
 
-#### Query 3: "Find Q3 roadmap documents" <!-- CUSTOMIZE -->
+> 💼 **Scenario Takeaway:** *"Meetings stop being where decisions go to die. WorkIQ captures the decisions, GitHub MCP creates the backlog. The PM stays in the terminal."*
 
-🎯 **Goal:** Show cross-surface document search (SharePoint, OneDrive, Teams files)  
-💬 **Talking Point:** "Documents scattered across SharePoint, OneDrive, Teams — WorkIQ finds them all. One query, every surface."  
+### Scenario 2: Architecture Decision → PR Verification (WorkIQ + GitHub PR)
+
+> 🔀 **Transition:** *"Next question every PM asks: 'Did the team actually do what we agreed to?' Let's check."*
+
+#### Query 3: "What architecture changes did we agree to?" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Use WorkIQ to retrieve architecture decisions from a meeting  
+💬 **Talking Point:** "We start by pulling the architecture decisions from the most recent review meeting. This gives us the 'what was decided' baseline."  
 ⌨️ **Command:**
 
-> What files in SharePoint or OneDrive are related to the Q3 roadmap? <!-- CUSTOMIZE -->
+> What architecture changes did we agree to in the most recent architecture review meeting? <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns a list of relevant files across M365 surfaces with titles, locations, and last-modified dates  
-🔑 **For Executives:** No more "where did we put that document?" — every M365 surface is searchable
+📋 **Expected:** WorkIQ returns specific architecture decisions from the meeting transcript (e.g., "consolidate APIM," "adopt Service Bus," "standardize on Front Door → APIM → Functions")  
+🔑 **For Executives:** Architecture decisions become trackable commitments, not tribal knowledge
 
-### Scenario 2: Cross-Functional Alignment
+#### Query 4: "Are there PRs implementing these changes?" <!-- CUSTOMIZE -->
 
-#### Query 4: "Mobile app launch status" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show status aggregation across communication channels  
-💬 **Talking Point:** "Status updates are scattered across Teams, email, and chat. WorkIQ synthesizes them. Instead of asking 'hey, where are we on X?' — just query it."  
+🎯 **Goal:** Show Copilot CLI cross-referencing WorkIQ meeting context with GitHub PR data  
+💬 **Talking Point:** "Now we ask: are there any open PRs that implement these architecture changes? Copilot CLI takes the decisions from the meeting and searches GitHub for matching PRs. This is accountability — from decision to code."  
 ⌨️ **Command:**
 
-> What's the latest status on the mobile app launch? Check emails and Teams messages. <!-- CUSTOMIZE -->
+> Check if there are any open PRs in our repos that relate to the architecture changes we just discussed — like APIM consolidation, Front Door changes, or Service Bus migration <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ aggregates recent communications about the topic and presents a synthesized status summary  
-🔑 **For Executives:** Cross-functional status is always up to date — no more status meetings about status
+📋 **Expected:** GitHub MCP searches for PRs matching the architecture decision topics, returning relevant PRs with their status, or noting gaps where no PR exists yet  
+🔑 **For Executives:** Decisions are tracked from meeting room to pull request — no more "I thought we agreed to do X"
 
-#### Query 5: "Key contributors to API redesign" <!-- CUSTOMIZE -->
+> 💼 **Scenario Takeaway:** *"The PM doesn't need to chase engineers for status. They query WorkIQ for the decision, then query GitHub for the implementation. If there's a gap, they know immediately."*
 
-🎯 **Goal:** Show communication pattern analysis for stakeholder mapping  
-💬 **Talking Point:** "Know who to loop in, who's already informed, and who the key decision-makers are — all derived from actual communication patterns."  
+### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma)
+
+> 🔀 **Transition:** *"Finally, let's tackle something PMs dread: creating training documentation. Usually this means pulling together specs from SharePoint, code examples from GitHub, and screenshots from Figma — hours of copy-paste. Watch this."*
+
+#### Action 5: "Create training material from multiple sources" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show Copilot CLI pulling from 3 different sources (WorkIQ for specs, GitHub for code, Figma for design references) to generate a training document outline  
+💬 **Talking Point:** "We ask Copilot CLI to create a training document. It pulls the product spec from SharePoint via WorkIQ, grabs relevant code structure from GitHub, and references the Figma design for the UI walkthrough. Three sources, one command, one training doc."  
 ⌨️ **Command:**
 
-> Who has been most involved in discussions about the API redesign? <!-- CUSTOMIZE -->
+> Create a training document outline for our new feature. Pull the product spec from SharePoint, include the relevant code architecture from our GitHub repo, and reference the Figma design at https://figma.com/file/example for the UI walkthrough sections. <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ identifies people who have been active in communications about the topic, with context on their involvement  
-🔑 **For Executives:** Stakeholder mapping from real data, not assumptions
+📋 **Expected:** Copilot CLI produces a structured training document outline that incorporates:
+- Product requirements and context from SharePoint (via WorkIQ)
+- Code architecture and key modules from GitHub (via GitHub MCP)
+- UI design references and flow descriptions (from Figma URL or design context)  
+🔑 **For Executives:** Training documentation that used to take a PM 2 days now takes 2 minutes — and it's always in sync with the latest spec, code, and design
 
-> 💼 **Executive Summary:** *"Product managers spend hours synthesizing information from email, meetings, and documents. WorkIQ reduces that to natural language queries — the same tool your developers already use."*
-
----
-
-## Act 3: Agent Developer (~10 min)
-
-> *"In the afternoon, Brad switches to building. He's been asked to create an internal agent that helps the team answer onboarding questions. Instead of starting from scratch, he uses Copilot CLI to scaffold and WorkIQ to inform the agent's design."*
-
-> 🔀 **Transition:** *"So far we've used Copilot CLI + WorkIQ as consumers of information — querying M365 data to make better decisions. But what if we could build agents that automate these workflows? That's where Agent Development comes in."*
-
-### Scenario 1: Requirements Gathering via WorkIQ
-
-#### Query 1: "Onboarding pain points" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show WorkIQ as a requirements mining tool — turning real conversations into agent design input  
-💬 **Talking Point:** "Instead of guessing what the agent should do, we mine real conversations for requirements. WorkIQ turns institutional knowledge into agent design input."  
-⌨️ **Command:**
-
-> What pain points has the team raised about onboarding new engineers? Check emails and meeting notes. <!-- CUSTOMIZE -->
-
-📋 **Expected:** WorkIQ surfaces pain points, common questions, and recurring themes from actual communications  
-🔑 **For Executives:** Agent design grounded in real user needs, not assumptions
-
-#### Query 2: "Existing deployment docs" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show document discovery as a knowledge base building step  
-💬 **Talking Point:** "Before building, we find what already exists. These documents become the agent's knowledge base — no need to recreate what's already written."  
-⌨️ **Command:**
-
-> Find any existing documentation or runbooks about our deployment process <!-- CUSTOMIZE -->
-
-📋 **Expected:** WorkIQ returns a list of relevant documents from SharePoint/OneDrive with titles and locations  
-🔑 **For Executives:** Existing documentation becomes an agent's knowledge base automatically
-
-### Scenario 2: Agent Scaffolding with Copilot CLI
-
-#### Action 3: Scaffold a declarative agent
-
-🎯 **Goal:** Show Copilot CLI's ability to generate agent project structure from a natural language description  
-💬 **Talking Point:** "We tell Copilot CLI what we want, and it generates the full agent project — manifest, instructions, and configuration. No boilerplate by hand."  
-⌨️ **Command:**
-
-> Create a declarative agent that helps engineers with onboarding questions. It should have access to our SharePoint documentation.
-
-📋 **Expected:** Copilot CLI creates agent project files including manifest, instructions file, and plugin configuration  
-🔑 **For Executives:** Agent development goes from days to minutes
-
-#### Action 4: Refine agent instructions with WorkIQ context <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show the feedback loop — WorkIQ provides context, Copilot CLI uses it to improve the agent  
-💬 **Talking Point:** "Now we use WorkIQ to pull the actual FAQ questions new hires asked in Teams, and feed those into the agent's instructions to make it more useful."  
-⌨️ **Command:**
-
-> What questions do new engineers most commonly ask in the #onboarding Teams channel? Use those to improve the agent's instructions. <!-- CUSTOMIZE -->
-
-📋 **Expected:** WorkIQ retrieves common questions, then Copilot CLI updates the agent's instruction file to address them  
-🔑 **For Executives:** Agents learn from your organization's real conversations
-
-#### Action 5: Review the generated agent
-
-🎯 **Goal:** Show the complete agent output and close the loop  
-💬 **Talking Point:** "The full agent was built without leaving the terminal — requirements from WorkIQ, scaffolding from Copilot CLI, refinement from both. This is the agent development loop."  
-⌨️ **Command:**
-
-> Show me the agent files we just created and summarize what the agent can do
-
-📋 **Expected:** Copilot CLI displays the generated agent manifest and instructions, with a summary of capabilities  
-🔑 **For Executives:** Full agent lifecycle — from requirements to working prototype — in one terminal session
-
-> 💡 **Key Insight:** *"WorkIQ isn't just a query tool — it's a knowledge pipeline for agent development. Your M365 data (meetings, emails, docs) becomes training material and context for AI agents. The same platform that helps you query information helps you build things that query information."*
+> 💡 **Key Insight:** *"This is what makes Copilot CLI different for PMs. It's not just one tool — it's an orchestration layer across every source of truth your product team uses. M365 for decisions and docs, GitHub for code and backlog, Figma for design. All queryable from one terminal."*
 
 ---
 
@@ -276,15 +222,14 @@
 
 ### What We Demonstrated
 
-| Persona | Key Capability | MCP Used |
-|---------|---------------|----------|
+| Persona | Key Capability | MCPs Used |
+|---------|---------------|-----------|
 | **Software Engineer** | PR context + meeting decisions without leaving the terminal | GitHub MCP + WorkIQ |
-| **Product Manager** | Queryable inbox, meeting summaries, cross-surface doc search | WorkIQ |
-| **Agent Developer** | Requirements mining + agent scaffolding from M365 data | WorkIQ + Copilot CLI |
+| **Product Manager** | Meeting → backlog, decision → PR tracking, cross-source docs | WorkIQ + GitHub Issues + GitHub PRs + Figma |
 
 ### The Common Thread
 
-> *"The common thread: **WorkIQ MCP turns Microsoft 365 into a queryable knowledge base**, and **GitHub MCP brings your code context alongside it**. Together in Copilot CLI, they eliminate context-switching across every role."*
+> *"The common thread: **Copilot CLI is an orchestration layer across every tool your team uses.** WorkIQ MCP brings your M365 data — meetings, emails, docs. GitHub MCP brings your code, PRs, and backlog. Together, they eliminate context-switching and turn decisions into action."*
 
 ### Next Steps
 
