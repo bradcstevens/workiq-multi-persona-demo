@@ -3,7 +3,7 @@
 A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across two personas:
 
 1. **Software Engineer** — PR context, meeting-informed development
-2. **Product Manager** — Multi-tool orchestration (WorkIQ + GitHub Issues + GitHub PRs + Figma)
+2. **Product Manager** — Multi-tool orchestration (WorkIQ + GitHub Issues + GitHub PRs + Figma MCP)
 
 ## Quick Start
 
@@ -18,6 +18,8 @@ A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across two 
 - WorkIQ MCP available (EULA not yet accepted — the demo walks through this)
 - Access to a Microsoft 365 tenant with email, calendar, Teams, and SharePoint data
 - A GitHub repository with open PRs and issues (for SWE and PM scenarios)
+- Figma account with access to the [Horizon UI Dashboard](https://www.figma.com/community/file/1120235801955444014) (or your own design file)
+- Figma MCP server configured (see `.vscode/mcp.json`)
 
 ## Structure
 
