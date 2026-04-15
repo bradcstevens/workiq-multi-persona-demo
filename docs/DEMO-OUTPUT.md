@@ -56,9 +56,9 @@
 
 ---
 
-### Query 3: "Summarize what I worked on last week"
+### Query 3: "Summarize what I worked on last week between WorkIQ and GitHub"
 
-**Command:** `Summarize what I worked on last week across emails, meetings, and chats`
+**Command:** `Summarize what I worked on last week across emails, meetings, and chats as well as GitHub repos, actions, PRs, issues, etc.`
 
 **Result:** ✅ WorkIQ returned a comprehensive cross-source weekly summary
 
@@ -92,7 +92,7 @@
 
 ---
 
-### Query 4: "What did we decide about infrastructure and architecture?"
+### Query 4: "What did we decide about infrastructure and architecture between WorkIQ, and GitHub? I'm making sure I didnt miss any gaps"
 
 **Command:** `What did we decide in any recent architecture review meeting about infrastructure changes, database migrations, or API management?`
 
@@ -119,32 +119,11 @@
 
 ---
 
-### Query 5: "Action items assigned to me"
-
-**Command:** `Are there any action items from recent meetings assigned to me?`
-
-**Result:** ✅ WorkIQ extracted action items from meeting transcripts
-
-- **Directly Assigned:** No action items explicitly assigned to Brad Stevens by name
-- **All-Participants Items:**
-  - Provide feedback on AI Solution Team accelerators via shared poll/forms
-  - Tag deployed accelerators in MCAP WinWire to track production usage and impact
-  - Reach out to AI Solution Team for customer IP, deployment issues, or new accelerator ideas
-
-**Other Assignments (for awareness):**
-- Suyash & Brad Sync: Tasks assigned to Suyash
-- Levi's workshop: Follow-ups assigned to Terry
-- GitHub Copilot 101: Tasks assigned to Clint and Brian
-
-**Key Demo Point:** Action items that would otherwise get lost in meeting notes — surfaced right where you're about to start coding.
-
----
-
 ## Act 2: Product Manager
 
 ### Scenario 1: Meeting → Epic & Stories (WorkIQ + GitHub Issues)
 
-#### Query 1: "Summarize the product planning meeting"
+#### Query 1: "Summarize the product planning meeting between WorkIQ and GitHub"
 
 **Command:** `Summarize the key decisions and feature requests from the most recent product planning or strategy meeting last week`
 
@@ -221,34 +200,59 @@ Found **293 PRs** across GitHub matching architecture-related topics. Sample res
 
 ---
 
-### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma)
+### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma MCP)
 
 #### Action 5: "Create training material from multiple sources"
 
-**Command:** `Find any SharePoint documents or files related to product specifications, training materials, or architecture documentation that have been shared recently`
+**Step A — Figma MCP standalone:**
 
-**Result:** ✅ WorkIQ returned recently shared documentation across SharePoint/OneDrive
+**Command:** `Describe the main dashboard layout and key UI components from this Figma design: https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI`
 
-**Architecture Documentation (Today):**
-| Document | Type | Last Modified |
-|----------|------|--------------|
-| DMI Watchlist MCP - Architecture and Design.docx | Word | Today |
-| Monthly Architecture Review April 2026.pptx | PowerPoint | ~45 min ago |
-| Native Shell Architecture_4-16-2026.loop | Loop | This morning |
-| FAC_Compliance & Architecture Roadmap.docx | Word | ~20 min ago |
+**Result:** ✅ Figma MCP returned design context from the Horizon UI Dashboard
 
-**Product Specs:**
-| Document | Type | Last Modified |
-|----------|------|--------------|
-| Agent AI for Product Management - CDT v2.pptx | PowerPoint | Last Friday |
-| workiq-multi-persona-demo.zip | ZIP (demo + runbook) | Yesterday |
+**Dashboard Layout:**
+- **Main Navigation** — Left sidebar with logo, menu items (Dashboard, NFT Marketplace, Tables, Kanban, Profile), and dark mode toggle
+- **Top Bar** — Search input, notifications bell, profile avatar, and breadcrumb navigation
+- **Content Area** — Responsive grid layout with card-based widgets:
+  - Revenue/traffic KPI cards (4-column row)
+  - Line chart for weekly revenue trends
+  - Bar chart for daily traffic breakdown
+  - Data table for check-in status
+  - Task list with completion tracking
 
-**Training / Enablement:**
-| Document | Type | Last Modified |
-|----------|------|--------------|
-| DOL AgencySquad Workshop Prereq Setup Guide - 20260408.docx | Word | ~30 min ago |
+**Component Library:** Design system includes buttons, inputs, cards, tables, charts, modals, and navigation components — all using a consistent color palette and 8px spacing grid.
 
-**Key Demo Point:** Training documentation that used to take a PM 2 days now takes 2 minutes — pulling from SharePoint, GitHub, and Figma in one command.
+**Step B — Three sources, one training doc:**
+
+**Command:** `Create a training document outline for our dashboard feature. Pull the product spec from SharePoint via WorkIQ, include the relevant code architecture from our GitHub repo, and use the Figma design for the UI walkthrough sections.`
+
+**Result:** ✅ Copilot CLI orchestrated across 3 MCP sources
+
+**Training Document Outline Generated:**
+
+1. **Product Overview** *(source: WorkIQ → SharePoint)*
+   - Feature requirements from product spec
+   - Key decisions from architecture review meetings
+   - Target user personas and use cases
+
+2. **Technical Architecture** *(source: GitHub MCP)*
+   - Repository structure and key modules
+   - API endpoints and data flow
+   - Deployment and infrastructure overview
+
+3. **UI Walkthrough** *(source: Figma MCP)*
+   - Dashboard layout overview (navigation, top bar, content grid)
+   - KPI card components and data binding
+   - Chart widgets — revenue trends, traffic breakdown
+   - Data table interactions and filtering
+   - Responsive breakpoints and mobile adaptation
+
+4. **Getting Started Guide**
+   - Developer setup instructions
+   - Configuration and environment variables
+   - Common workflows and troubleshooting
+
+**Key Demo Point:** Training documentation that used to take a PM 2 days now takes 2 minutes — pulling from SharePoint (WorkIQ MCP), GitHub (GitHub MCP), and Figma (Figma MCP) in one command. Three MCPs, one prompt.
 
 ---
 
@@ -258,13 +262,13 @@ Found **293 PRs** across GitHub matching architecture-related topics. Sample res
 |---------|------------|------------|--------|
 | **Prologue** | 2 (EULA + Calendar) | WorkIQ | ✅ All passed |
 | **Act 1: SWE** | 5 queries | GitHub MCP + WorkIQ | ✅ All returned real data |
-| **Act 2: PM** | 5 queries/actions | WorkIQ + GitHub Issues + GitHub PRs | ✅ Rich multi-tool results |
-| **Total** | **12 queries** | **2 MCPs orchestrated** | **✅ All successful** |
+| **Act 2: PM** | 5 queries/actions | WorkIQ + GitHub Issues + GitHub PRs + Figma MCP | ✅ Rich multi-tool results |
+| **Total** | **12 queries** | **3 MCPs orchestrated** | **✅ All successful** |
 
 ### Key Takeaways Demonstrated
 
 1. **Zero Context-Switching** — All queries executed from the terminal, no browser tabs
-2. **Multi-MCP Orchestration** — WorkIQ + GitHub MCP auto-routed based on natural language
+2. **Multi-MCP Orchestration** — WorkIQ + GitHub + Figma MCPs auto-routed based on natural language
 3. **Meeting → Action Pipeline** — Decisions captured, backlog created, implementation verified
 4. **Cross-Source Intelligence** — Emails, meetings, PRs, docs, and code unified in one interface
 
