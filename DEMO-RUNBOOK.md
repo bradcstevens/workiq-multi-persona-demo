@@ -12,7 +12,7 @@
 | **Duration** | 30–35 minutes |
 | **Prerequisites** | GitHub Copilot CLI installed, WorkIQ MCP available, M365 tenant access, GitHub repo with open PRs/issues |
 | **Data** | Live queries against your M365 tenant |
-| **MCPs Used** | WorkIQ MCP (M365 data) + GitHub MCP (issues/PRs/code) |
+| **MCPs Used** | WorkIQ MCP (M365 data) + GitHub MCP (issues/PRs/code) + Figma MCP (design files) |
 
 **Before the demo:**
 - Search for `<!-- CUSTOMIZE -->` markers and adapt queries to your tenant data
@@ -194,25 +194,33 @@
 
 > 💼 **Scenario Takeaway:** *"The PM doesn't need to chase engineers for status. They query WorkIQ for the decision, then query GitHub for the implementation. If there's a gap, they know immediately."*
 
-### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma)
+### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma MCP)
 
-> 🔀 **Transition:** *"Finally, let's tackle something PMs dread: creating training documentation. Usually this means pulling together specs from SharePoint, code examples from GitHub, and screenshots from Figma — hours of copy-paste. Watch this."*
+> 🔀 **Transition:** *"Finally, let's tackle something PMs dread: creating training documentation. Usually this means pulling together specs from SharePoint, code examples from GitHub, and design context from Figma — hours of copy-paste. But now Figma has its own MCP server, just like WorkIQ and GitHub. Watch this."*
 
 #### Action 5: "Create training material from multiple sources" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show Copilot CLI pulling from 3 different sources (WorkIQ for specs, GitHub for code, Figma for design references) to generate a training document outline  
-💬 **Talking Point:** "We ask Copilot CLI to create a training document. It pulls the product spec from SharePoint via WorkIQ, grabs relevant code structure from GitHub, and references the Figma design for the UI walkthrough. Three sources, one command, one training doc."  
+🎯 **Goal:** Show Copilot CLI pulling from 3 MCP sources (WorkIQ for specs, GitHub for code, Figma MCP for design context) to generate a training document outline  
+💬 **Talking Point:** "First, let's see the Figma MCP in action on its own. Then we'll combine all three sources into one training doc."  
 ⌨️ **Command:**
 
-> Create a training document outline for our new feature. Pull the product spec from SharePoint, include the relevant code architecture from our GitHub repo, and reference the Figma design at https://figma.com/file/example for the UI walkthrough sections. <!-- CUSTOMIZE -->
+**Step A — Figma MCP standalone (warm-up):**
+
+> Describe the main dashboard layout and key UI components from this Figma design: https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI---Trendiest-Open-Source-Admin-Template-Dashboard--Community-?node-id=1-18052 <!-- CUSTOMIZE -->
+
+💬 *"Just like WorkIQ queries M365 and GitHub MCP queries your repos, the Figma MCP reads your design files. Design context — component names, layout structure, design tokens — right in your terminal."*
+
+**Step B — Three sources, one training doc:**
+
+> Create a training document outline for our dashboard feature. Pull the product spec from SharePoint via WorkIQ, include the relevant code architecture from our GitHub repo, and use the Figma design at https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI---Trendiest-Open-Source-Admin-Template-Dashboard--Community-?node-id=1-18052 for the UI walkthrough sections. <!-- CUSTOMIZE -->
 
 📋 **Expected:** Copilot CLI produces a structured training document outline that incorporates:
-- Product requirements and context from SharePoint (via WorkIQ)
+- Product requirements and context from SharePoint (via WorkIQ MCP)
 - Code architecture and key modules from GitHub (via GitHub MCP)
-- UI design references and flow descriptions (from Figma URL or design context)  
-🔑 **For Executives:** Training documentation that used to take a PM 2 days now takes 2 minutes — and it's always in sync with the latest spec, code, and design
+- UI component descriptions, layout structure, and design flow (via Figma MCP)  
+🔑 **For Executives:** Training documentation that used to take a PM 2 days now takes 2 minutes — and it's always in sync with the latest spec, code, and design. Three MCP sources, one natural language command.
 
-> 💡 **Key Insight:** *"This is what makes Copilot CLI different for PMs. It's not just one tool — it's an orchestration layer across every source of truth your product team uses. M365 for decisions and docs, GitHub for code and backlog, Figma for design. All queryable from one terminal."*
+> 💡 **Key Insight:** *"This is what makes Copilot CLI different for PMs. It's not just one tool — it's an orchestration layer across every source of truth your product team uses. WorkIQ MCP for M365 decisions and docs, GitHub MCP for code and backlog, Figma MCP for design. Three MCPs, all queryable from one terminal, all auto-discovered by the Model Context Protocol."*
 
 ---
 
