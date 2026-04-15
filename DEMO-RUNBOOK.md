@@ -233,11 +233,11 @@
 | Persona | Key Capability | MCPs Used |
 |---------|---------------|-----------|
 | **Software Engineer** | PR context + meeting decisions without leaving the terminal | GitHub MCP + WorkIQ |
-| **Product Manager** | Meeting → backlog, decision → PR tracking, cross-source docs | WorkIQ + GitHub Issues + GitHub PRs + Figma |
+| **Product Manager** | Meeting → backlog, decision → PR tracking, cross-source docs | WorkIQ MCP + GitHub MCP (Issues/PRs) + Figma MCP |
 
 ### The Common Thread
 
-> *"The common thread: **Copilot CLI is an orchestration layer across every tool your team uses.** WorkIQ MCP brings your M365 data — meetings, emails, docs. GitHub MCP brings your code, PRs, and backlog. Together, they eliminate context-switching and turn decisions into action."*
+> *"The common thread: **Copilot CLI is an orchestration layer across every tool your team uses.** WorkIQ MCP brings your M365 data — meetings, emails, docs. GitHub MCP brings your code, PRs, and backlog. Figma MCP brings your design context — layouts, components, tokens. Three MCPs, one terminal, zero context-switching."*
 
 ### Next Steps
 
