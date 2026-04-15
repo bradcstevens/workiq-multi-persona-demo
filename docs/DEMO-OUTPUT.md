@@ -16,7 +16,7 @@
 
 ### Step 2: "What meetings do I have today?"
 
-**Command:** `What meetings do I have today?`
+**Command:** `What meetings do I have today? Please show all times in MDT, UTC-6`
 
 **Result:** ✅ 6 meetings returned
 
