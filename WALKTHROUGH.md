@@ -103,9 +103,25 @@ carries cleanly across all three roles. <!-- CUSTOMIZE: swap for a real Columbia
 
 - ⏱ **5:00–8:00** — Slide 4 (pipeline).
   🗣 Walk Meeting → PRD → Issues → Design → Tests → Ship. "Connected by **context**: WorkIQ (M365), GitHub (backlog/code), Figma (design), Playwright (browser). One teammate, four sources of truth."
-- ⏱ **8:00–11:00** — Slide 5 (front doors).
-  🗣 Answer the adoption question up front: "**You don't have to live in a terminal.**" App / VS Code agent / CLI — same brain. "PMs and designers will use the app and agent; today's PM and Design beats run there."
-  🖱 At 11:00, alt-tab to the **GitHub Copilot app** (or VS Code) and stop sharing slides.
+- ⏱ **8:00–11:00** — Slide 5 (**App vs VS Code — when to use which**).
+  🗣 "Two surfaces, one Copilot. The **app** is chat-first, runs anywhere — where a PM or designer lives (summarize a meeting, draft a PRD, open issues); it reaches your cloud (M365 + GitHub) but not your laptop. **VS Code agent mode** is the agent inside your editor — it edits files, runs tools and tests, drives a browser, and connects to MCP tools. **Rule of thumb: plan in the app, build in VS Code.**"
+  🗣 The pivot to say plainly: "Some MCP tools — **Figma and Playwright** — connect through the **editor**, so our **Design and QA beats run in VS Code**. The PM beat works in either; I'll use the app so you see the chat-first experience."
+  🖱 At 11:00, alt-tab to the **GitHub Copilot app** for the PM beat; you'll switch to **VS Code** for Design and QA.
+
+> **Quick reference — App vs VS Code agent**
+>
+> | | GitHub Copilot **app** | **VS Code** agent mode |
+> |---|---|---|
+> | Feels like | Chat, no editor/terminal | Agent inside your editor + workspace |
+> | Best for | Planning: meetings→PRD→issues, Q&A | Building: code, tests, design-to-code |
+> | Reaches | Cloud: M365 (WorkIQ) + GitHub | Local files, terminal, browser + MCP tools |
+> | MCP tools | Cloud/allowlisted only | Local **and** remote (Figma, Playwright) |
+> | Who | PMs, designers, non-coders | Developers, QA, design-to-code |
+> | This demo | **PM beat** | **Design + QA beats** |
+>
+> Why the split: Figma's remote MCP and the Playwright MCP connect through an **allowlisted editor** —
+> VS Code qualifies; the standalone Copilot app/CLI does not. So Design and QA run in VS Code. The CLI is
+> the same engine, scriptable, under both.
 
 ---
 

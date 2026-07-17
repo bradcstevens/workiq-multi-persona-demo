@@ -1,13 +1,5 @@
 {
   "mcpServers": {
-    "Figma Desktop": {
-      "type": "http",
-      "url": "http://127.0.0.1:3845/mcp"
-    },
-     "figma": {
-       "url": "https://mcp.figma.com/mcp",
-       "type": "http"
-     },
     "playwright": {
       "type": "stdio",
       "command": "npx",
