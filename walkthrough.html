@@ -1,0 +1,526 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>1 &middot; Walkthrough — AI Dev CoP</title>
+<style>
+:root{--bg:#0A0E1A;--panel:#161B2E;--tint:#1B2441;--inset:#0D1323;--line:#30374A;
+--ink:#EAF0F7;--mute:#A6AEC0;--dim:#6B7488;--teal:#2DD4BF;--tealb:#3FDBC3;--coral:#FB6E76;
+--amber:#F5A94E;--ambert:#FAB861;--blue:#5B9CFF;--purple:#B59DFF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+code,pre,.mono{font-family:"SF Mono",Consolas,ui-monospace,Menlo,monospace}
+a{color:var(--tealb);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .loop{color:var(--teal);font-size:18px}
+.brand small{color:var(--dim);font-weight:600;font-family:Consolas,monospace;letter-spacing:2px;font-size:10.5px}
+.nav{display:flex;gap:6px}
+.nav a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px;font-weight:600;display:flex;gap:7px;align-items:center}
+.nav a .n{font-family:Consolas,monospace;color:var(--dim)}
+.nav a:hover{border-color:var(--teal);color:var(--ink)}
+.nav a.active{border-color:var(--teal);color:var(--ink);background:rgba(45,212,191,.10)}
+.nav a.active .n{color:var(--teal)}
+.timer{display:flex;align-items:center;gap:9px;margin-left:auto}
+.clock{font-family:Consolas,monospace;font-size:22px;font-weight:700;color:var(--teal);min-width:74px;text-align:center}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
+.btn:hover{border-color:var(--teal)}
+.btn.go{background:var(--teal);color:#062b27;border-color:var(--teal)}
+.btn.warn{border-color:var(--coral);color:var(--coral)}
+.nowbeat{font-size:12px;color:var(--mute)}.nowbeat b{color:var(--ambert)}
+.rail{display:flex;gap:6px;padding:8px 20px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--inset)}
+.rail .b{flex:0 0 auto;padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--mute);cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.rail .b .t{font-family:Consolas,monospace;color:var(--dim)}
+.rail .b.active{border-color:var(--teal);color:var(--ink);background:rgba(45,212,191,.10)}
+.rail .b.active .t{color:var(--teal)}.rail .b.done{opacity:.5}
+.hint{color:var(--dim);font-size:12px;padding:9px 20px 0}
+.wrap{max-width:1040px;margin:0 auto;padding:6px 20px 90px}
+.doc{background:var(--panel);border:1px solid var(--line);border-top-color:var(--teal);border-radius:10px;padding:8px 30px 30px;margin-top:12px}
+.doc h1{font-size:26px;margin:22px 0 6px}
+.doc h2{font-size:20px;margin:26px 0 8px;color:var(--ambert);border-top:1px solid var(--line);padding-top:18px}
+.doc h3{font-size:16.5px;margin:18px 0 6px;color:var(--tealb)}
+.doc h4{font-size:14.5px;margin:14px 0 4px}
+.doc blockquote{position:relative;margin:10px 0;padding:12px 44px 12px 14px;background:var(--inset);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;font-family:Consolas,monospace;font-size:13.5px;white-space:pre-wrap}
+.doc blockquote p{margin:0;font-family:inherit}
+.doc pre{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+.doc pre code{color:var(--tealb);font-size:13px}
+.doc :not(pre)>code{background:var(--inset);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ambert);font-size:12.5px}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.doc th{background:var(--tint)}
+.doc hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+.doc ul{padding-left:22px}
+.doc li.task{list-style:none;margin-left:-22px}
+.doc li.task input{margin-right:9px;transform:translateY(1px);width:15px;height:15px;accent-color:var(--teal);cursor:pointer}
+.doc li.task.checked>span{color:var(--dim);text-decoration:line-through}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;font-family:Consolas,monospace}
+.copy:hover{border-color:var(--teal);color:var(--teal)}.copy.ok{color:var(--teal);border-color:var(--teal)}
+@media(max-width:720px){.timer{width:100%;margin:6px 0 0}}
+</style></head><body>
+<div class="topbar">
+  <div class="brand"><span class="loop">&#x21bb;</span> Walkthrough <small>RUN SHEET</small></div>
+  <div class="nav"><a class="active" href="walkthrough.html"><span class="n">1</span>&#9654; Walkthrough</a><a class="" href="figma.html"><span class="n">2</span>&#9998; Figma</a><a class="" href="runbook.html"><span class="n">3</span>&#9636; Runbook</a></div>
+  <div class="timer">
+    <span class="nowbeat" id="nowbeat">Not started</span>
+    <div class="clock" id="clock">00:00</div>
+    <button class="btn go" id="startBtn">Start</button>
+    <button class="btn warn" id="resetBtn">Reset</button>
+  </div>
+</div>
+<div class="rail" id="rail"></div>
+<div class="hint">Timer &amp; checklists sync across the Walkthrough / Figma / Runbook tabs. Prompts have a <b>Copy</b> button. Use <b>&#8984;1/2/3</b> (or the nav) to swap.</div>
+<div class="wrap"><div class="doc"><h1>AI Dev CoP — Live Demo Walkthrough (Columbia Sportswear)</h1>
+<blockquote>
+<p><strong>Prescriptive, click-by-click run sheet</strong> for the <em>From Prompt to Product</em> demo:
+GitHub Copilot across <strong>Product Manager → Product Designer → QA Engineer</strong>.
+This is the &quot;what to click / what to say / how long&quot; companion to the deck
+(<code>From-Prompt-to-Product-Columbia-AI-Dev-CoP.pptx</code>) and the narrative
+<a href="DEMO-RUNBOOK.md"><code>DEMO-RUNBOOK.md</code></a>.</p>
+</blockquote>
+<p><strong>Meeting:</strong> Fri 2026-07-17, 11:00 AM–12:55 PM MDT (10:00–12:00 PST) · Teams · organizer Terry Kang
+<strong>Microsoft:</strong> Terry Kang (host), Shervin Yazdidoost, Brad Stevens
+<strong>Audience:</strong> Columbia CDT Engineering CoP (~95) — tailored to <strong>Product Managers, QA, Designers</strong></p>
+<hr>
+<h2>How to read this doc</h2>
+<p>Each demo beat uses five markers:</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>⏱ <strong>Time</strong></td>
+<td>Target clock window (elapsed from demo start)</td>
+</tr>
+<tr>
+<td>🖱 <strong>Do</strong></td>
+<td>Exact action — where to click / what to type</td>
+</tr>
+<tr>
+<td>🗣 <strong>Say</strong></td>
+<td>Say this out loud (paraphrase freely)</td>
+</tr>
+<tr>
+<td>✅ <strong>Expect</strong></td>
+<td>What should appear if it works</td>
+</tr>
+<tr>
+<td>🛟 <strong>If it breaks</strong></td>
+<td>Fallback so you never stall</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><code>&lt;!-- CUSTOMIZE --&gt;</code> = swap in your tenant&#39;s real meeting/repo/design before you present.</p>
+</blockquote>
+<hr>
+<h2>Scope checklist (must all be covered)</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>PM</strong> — meeting transcript → PRD → epic → user stories (as GitHub issues)</li>
+<li><input disabled="" type="checkbox"> <strong>Design</strong> — Copilot + Figma: <strong>create</strong> a screen, <strong>iterate</strong> it, <strong>localize</strong> it across languages</li>
+<li><input disabled="" type="checkbox"> <strong>QA</strong> — Copilot + Playwright: <strong>generate</strong> a test from acceptance criteria, run it, <strong>self-heal</strong> it after a UI change</li>
+<li><input disabled="" type="checkbox"> <strong>Surfaces</strong> — show the <strong>Copilot app / VS Code agent</strong> (not just CLI); mention CLI as the engine</li>
+<li><input disabled="" type="checkbox"> <strong>Through-line</strong> — the same feature flows PM → Design → QA (no copy-paste between roles)</li>
+</ul>
+<p><strong>Demo thread (one feature end-to-end):</strong> a <strong>&quot;Size &amp; Fit Finder&quot;</strong> enhancement on a
+product detail page. It is apparel-appropriate, visual, and localizes well — so it
+carries cleanly across all three roles. <!-- CUSTOMIZE: swap for a real Columbia backlog item if you prefer --></p>
+<hr>
+<h2>Time budget (target ~75 min core + Q&amp;A)</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Window</th>
+<th>Owner</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0. Pre-flight (before attendees)</td>
+<td>−20:00 → 0:00</td>
+<td>Brad</td>
+<td>setup</td>
+</tr>
+<tr>
+<td>1. Welcome + framing (slides 1–3)</td>
+<td>0:00 → 5:00</td>
+<td>Terry → Brad</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>2. Pipeline + front doors (slides 4–5)</td>
+<td>5:00 → 11:00</td>
+<td>Brad</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>3. <strong>PM demo</strong> (slides 6–8)</td>
+<td>11:00 → 26:00</td>
+<td>Brad</td>
+<td><strong>live</strong></td>
+</tr>
+<tr>
+<td>4. <strong>Design demo</strong> (slides 9–11)</td>
+<td>26:00 → 42:00</td>
+<td>Brad</td>
+<td><strong>live</strong></td>
+</tr>
+<tr>
+<td>5. <strong>QA demo</strong> (slides 12–14)</td>
+<td>42:00 → 58:00</td>
+<td>Brad</td>
+<td><strong>live</strong></td>
+</tr>
+<tr>
+<td>6. Takeaway + get started (slides 15–16)</td>
+<td>58:00 → 65:00</td>
+<td>Brad</td>
+<td>slides</td>
+</tr>
+<tr>
+<td>7. WorkIQ licensing + Q&amp;A</td>
+<td>65:00 → end</td>
+<td>Terry + all</td>
+<td>discussion</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>The three live blocks are the show. If you run long, <strong>compress the slides, never the demos.</strong>
+There is generous room in the 2-hour invite — Q&amp;A can breathe.</p>
+</blockquote>
+<hr>
+<h2>0. Pre-flight checklist (do this ~20 min before, off-screen)</h2>
+<p><strong>Accounts &amp; auth</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> GitHub Copilot signed in (app + VS Code); Copilot CLI authenticated (<code>copilot</code> runs).</li>
+<li><input disabled="" type="checkbox"> WorkIQ MCP enabled and <strong>EULA already accepted</strong> (don&#39;t burn stage time on it).</li>
+<li><input disabled="" type="checkbox"> Figma MCP reachable — <code>.vscode/mcp.json</code> has the <code>figma</code> server; open your Figma file once.</li>
+<li><input disabled="" type="checkbox"> Playwright MCP installed (see <a href="#appendix-a--playwright-mcp-setup">Appendix A</a>); <code>npx playwright --version</code> works.</li>
+<li><input disabled="" type="checkbox"> GitHub repo open in the terminal working dir with a couple of open issues/PRs for realism.</li>
+</ul>
+<p><strong>Data pre-stage</strong> <!-- CUSTOMIZE --></p>
+<ul>
+<li><input disabled="" type="checkbox"> PM meeting: use the <strong>seeded planning transcript</strong> <code>docs/planning/size-fit-finder-planning-meeting.md</code>
+(safe to show — no other customer&#39;s data). Say &quot;here&#39;s our product planning meeting.&quot;
+<em>(Or point WorkIQ at a genuinely safe, non-confidential meeting.)</em></li>
+<li><input disabled="" type="checkbox"> Figma: open the <strong>Figma file</strong> you&#39;ll design against (a PDP / component frame). Copy its URL.</li>
+<li><input disabled="" type="checkbox"> QA app: the seeded app is <code>app/index.html</code>, served at <strong><a href="http://127.0.0.1:4173">http://127.0.0.1:4173</a></strong>. Start it with
+<code>npx http-server ./app -p 4173 -c-1</code> (or just run <code>npx playwright test</code> — the config auto-starts it).</li>
+</ul>
+<p><strong>Stage hygiene</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Terminal + editor font bumped to ~18–20pt; light-on-dark theme; hide secrets/notifications.</li>
+<li><input disabled="" type="checkbox"> Close noisy tabs; enable Do-Not-Disturb; single monitor mirrored to Teams.</li>
+<li><input disabled="" type="checkbox"> Deck open in Presenter View (speaker notes visible to you).</li>
+<li><input disabled="" type="checkbox"> This file open on your phone/second device as the run sheet.</li>
+<li><input disabled="" type="checkbox"> <strong>Fallbacks staged:</strong> <code>docs/DEMO-OUTPUT.md</code> open in a tab; pre-generated localized screens saved; a short screen-recording of the QA self-heal as insurance.</li>
+</ul>
+<p><strong>One-line recovery mantra:</strong> <em>if a call is slow or empty, narrate the captured result and move on. Protect the next demo.</em></p>
+<hr>
+<h2>1. Welcome + framing — 0:00 → 5:00  <em>(slides 1–3)</em></h2>
+<ul>
+<li>⏱ <strong>0:00–1:30</strong> — Terry opens, hands to Brad.
+🗣 &quot;Last time we showed agentic software engineering. Today we go <strong>wider than the developer</strong> — the same Copilot working for Product, Design, and QA. It&#39;s demo-first; I&#39;ll be in the tools most of the time.&quot;</li>
+<li>⏱ <strong>1:30–3:30</strong> — Slide 2 (the problem).
+🗣 Name the three gaps: decisions lost after meetings, design siloed, QA the bottleneck. &quot;We put <strong>one Copilot on the whole pipeline</strong>, not just the code.&quot;</li>
+<li>⏱ <strong>3:30–5:00</strong> — Slide 3 (agenda).
+🗣 &quot;Three role demos — PM, Designer, QA — ~13–15 min each, all live. Watch the <strong>hand-offs disappear</strong>.&quot;</li>
+</ul>
+<hr>
+<h2>2. Pipeline + front doors — 5:00 → 11:00  <em>(slides 4–5)</em></h2>
+<ul>
+<li>⏱ <strong>5:00–8:00</strong> — Slide 4 (pipeline).
+🗣 Walk Meeting → PRD → Issues → Design → Tests → Ship. &quot;Connected by <strong>context</strong>: WorkIQ (M365), GitHub (backlog/code), Figma (design), Playwright (browser). One teammate, four sources of truth.&quot;</li>
+<li>⏱ <strong>8:00–11:00</strong> — Slide 5 (front doors).
+🗣 Answer the adoption question up front: &quot;<strong>You don&#39;t have to live in a terminal.</strong>&quot; App / VS Code agent / CLI — same brain. &quot;PMs and designers will use the app and agent; today&#39;s PM and Design beats run there.&quot;
+🖱 At 11:00, alt-tab to the <strong>GitHub Copilot app</strong> (or VS Code) and stop sharing slides.</li>
+</ul>
+<hr>
+<h2>3. PM DEMO — 11:00 → 26:00  <em>(~15 min live)</em>  ·  slides 6–8</h2>
+<p><strong>Goal:</strong> meeting transcript → PRD → epic → user stories, all grounded, all in GitHub.
+<strong>Surface:</strong> GitHub Copilot app (chat-first) — matches the &quot;use the app, not the CLI&quot; ask.</p>
+<h3>Beat 1 — Pull the decisions (11:00 → 14:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> In the Copilot app chat, paste:<blockquote>
+<p>Using WorkIQ, summarize last week&#39;s product planning meeting — list the key decisions, feature requests, and owners. <!-- CUSTOMIZE: name the exact meeting/date --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;I&#39;m not pasting notes — Copilot is reading the <strong>actual meeting</strong> through WorkIQ. Watch what it pulls.&quot;</li>
+<li>✅ <strong>Expect:</strong> A structured summary — decisions, feature asks, owners — referencing the real transcript.</li>
+<li>🛟 <strong>If it breaks:</strong> Point at <code>docs/DEMO-OUTPUT.md → Beat 1</code>; read the captured summary. &quot;Here&#39;s what it returns.&quot;</li>
+</ul>
+<h3>Beat 2 — Draft the PRD (14:30 → 18:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Next prompt:<blockquote>
+<p>From that meeting, draft a short PRD for the <strong>Size &amp; Fit Finder</strong> on the product detail page: problem, solution, scope, and a first user-story list. Ground it in what was actually discussed.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;This isn&#39;t a blank-page generation — it&#39;s <strong>synthesized from the transcript</strong>. Problem, solution, scope, stories.&quot;</li>
+<li>✅ <strong>Expect:</strong> A PRD with a user-story list. Scroll it; call out one decision that traces back to the meeting.</li>
+<li>🛟 <strong>If it breaks:</strong> Use the captured PRD in <code>docs/DEMO-OUTPUT.md</code>; keep narrating the trace-back.</li>
+</ul>
+<h3>Beat 3 — Create the epic (18:30 → 21:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Prompt:<blockquote>
+<p>Create a GitHub <strong>epic issue</strong> in <code>bradcstevens/workiq-multi-persona-demo</code> summarizing this feature. <!-- CUSTOMIZE repo --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Now it uses the <strong>GitHub</strong> connector — two systems, one conversation, no copy-paste.&quot;</li>
+<li>✅ <strong>Expect:</strong> A new epic issue link. Click it; show it in GitHub.</li>
+<li>🛟 <strong>If it breaks:</strong> Show a <strong>pre-seeded</strong> epic issue in the repo. &quot;Here&#39;s one it created earlier.&quot;</li>
+</ul>
+<h3>Beat 4 — Break into user stories (21:30 → 24:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Prompt:<blockquote>
+<p>Break the epic into 3–4 <strong>user stories</strong> as linked GitHub issues, each with clear <strong>acceptance criteria</strong>.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;These acceptance criteria matter — <strong>QA will turn them into tests</strong> in a few minutes. That&#39;s the pipeline.&quot;</li>
+<li>✅ <strong>Expect:</strong> 3–4 story issues created and linked to the epic.</li>
+<li>🛟 <strong>If it breaks:</strong> Show pre-seeded story issues; read one set of acceptance criteria aloud.</li>
+</ul>
+<h3>Beat 5 — Show the result (24:30 → 26:00)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Open GitHub → the epic + linked stories.</li>
+<li>🗣 <strong>Say:</strong> &quot;<strong>Meeting to backlog in minutes</strong>, grounded in the real conversation. A PM never left the chat. Now a designer picks up one of these stories.&quot;</li>
+<li>✅ <strong>Handoff:</strong> Copy one story&#39;s title/acceptance criteria — you&#39;ll reuse it in Design and QA.</li>
+</ul>
+<hr>
+<h2>4. DESIGN DEMO — 26:00 → 42:00  <em>(~16 min live)</em>  ·  slides 9–11</h2>
+<blockquote>
+<p><strong>Deep-dive guide:</strong> see <a href="FIGMA-DEMO.md"><code>FIGMA-DEMO.md</code></a> for the full step-by-step (Figma MCP modes,
+exact prompts, clicks, fallbacks). This section is the summary.</p>
+</blockquote>
+<p><strong>Goal:</strong> Copilot + Figma → <strong>create</strong>, <strong>iterate</strong>, <strong>localize</strong> — with <strong>localization as the reliable star</strong>.
+<strong>Surface:</strong> VS Code <strong>agent mode</strong> (or the Copilot app) + the <strong>Figma MCP</strong>.
+<strong>Figma file:</strong> Contoso fictitious-assets — <code>https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets?node-id=0-1</code>
+<strong>Brand:</strong> we design against <strong>Contoso</strong> (fictitious) so nothing misrepresents a real product line; the
+built screen is <code>app/index.html</code> (Summit Trek Jacket PDP).
+<strong>Fallback always available:</strong> pre-staged screens in <code>docs/demo-assets/localized-{en,fr,de,ja}.png</code>.</p>
+<h3>Beat 1 — Read the real Figma file (26:00 → 29:30)  ← <em>let Copilot discover it live</em></h3>
+<ul>
+<li>🖱 <strong>Do (Dev Mode / Path A):</strong> Select a Contoso frame in Figma desktop, then:<blockquote>
+<p>What do I have selected in Figma? Describe the frames, key components, and the design tokens (colors, type, spacing).</p>
+</blockquote>
+</li>
+<li>🖱 <strong>Do (URL / Path B):</strong><blockquote>
+<p>Using the Figma file <a href="https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets">https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets</a> , describe the pages, frames, components, and design tokens. <!-- CUSTOMIZE: Dev Mode vs URL --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;I won&#39;t tell you what&#39;s in the file — watch <strong>Copilot read it</strong>. Real frames, components, and tokens from Figma, not a screenshot.&quot;</li>
+<li>✅ <strong>Expect:</strong> Contoso frames + a <strong>design-token list</strong>; read two token names aloud.</li>
+<li>🛟 <strong>If it breaks:</strong> Open the file in Figma on screen and narrate it.</li>
+</ul>
+<h3>Beat 2 — Create on-brand from the PM story (29:30 → 33:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Using these Contoso design tokens, design the Size &amp; Fit Finder for the Summit Trek Jacket PDP that satisfies story #15 (height + usual size + fit preference → recommended size + confidence badge). Keep it on-brand; output the component structure and CSS variables. <!-- CUSTOMIZE --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;The designer started from the <strong>PM&#39;s story</strong> <em>and</em> the <strong>brand in Figma</strong> — same feature, next stage, automatically on-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> A finder component referencing Contoso tokens (matches <code>app/index.html</code>).</li>
+<li>🛟 <strong>If it breaks:</strong> Show <code>app/index.html</code> — &quot;here&#39;s that design, built.&quot;</li>
+</ul>
+<h3>Beat 3 — Iterate in natural language (33:30 → 36:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Tighten the spacing to the 8px grid, add an <strong>empty state</strong>, and make the primary CTA use the Contoso brand accent token.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Iteration in <strong>plain language</strong> — the <strong>Figma design system stays the source of truth</strong>, so it can&#39;t drift off-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> Updated design; point at the empty state + accent CTA already in <code>app/index.html</code>.</li>
+<li>🛟 <strong>If it breaks:</strong> Make ONE small change only; if slow, describe the before/after from staged assets.</li>
+</ul>
+<h3>Beat 4 — Localize across markets (36:30 → 40:30)  ← <strong>headline for a global brand</strong></h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Prompt:<blockquote>
+<p>Localize the Size &amp; Fit Finder in <code>app/index.html</code> into <strong>French, German, and Japanese</strong> — translate the labels, button, result, and confidence text — keeping layout integrity for longer strings (watch German). <!-- CUSTOMIZE languages --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;This is usually the <strong>slow, manual hand-off</strong>. For a global brand it&#39;s the headline — <strong>every market, same design, no re-drawing</strong>.&quot;</li>
+<li>✅ <strong>Expect:</strong> Localized variants; call out <strong>German</strong> (longest strings) holding the layout.</li>
+<li>🛟 <strong>If it breaks:</strong> Show the <strong>pre-staged</strong> screens <code>docs/demo-assets/localized-{fr,de,ja}.png</code> (EN reference too). This is the crowd-pleaser — the insurance is already generated.</li>
+</ul>
+<h3>Beat 5 (optional) — Design → code (40:30 → 42:00)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> If stable and time allows:<blockquote>
+<p>Scaffold/adjust the front-end for this screen to match the design tokens (the app is <code>app/index.html</code>). <!-- CUSTOMIZE --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;And when you&#39;re ready, the same agent <strong>bridges design to code</strong>. Now QA has to keep up — Copilot helps there too.&quot;</li>
+<li>🛟 <strong>If it breaks / low time:</strong> Skip. Say the bridge exists and move to QA.</li>
+</ul>
+<hr>
+<h2>5. QA DEMO — 42:00 → 58:00  <em>(~16 min live)</em>  ·  slides 12–14</h2>
+<p><strong>Goal:</strong> Copilot + Playwright → <strong>generate</strong> a test from acceptance criteria, <strong>run</strong> it, <strong>self-heal</strong> after a UI change.
+<strong>Surface:</strong> VS Code agent mode with the Playwright MCP.</p>
+<h3>Beat 1 — Launch the app (42:00 → 45:00)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> In VS Code agent chat:<blockquote>
+<p>Using Playwright, open <a href="http://127.0.0.1:4173">http://127.0.0.1:4173</a> and describe the product detail page — the interactive elements you can see. <!-- CUSTOMIZE APP_URL --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Copilot is <strong>driving a real browser</strong> — opening the page, reading the live DOM. Not guessing from a description.&quot;</li>
+<li>✅ <strong>Expect:</strong> A launched browser + a list of real elements (buttons, inputs, the Size &amp; Fit control).</li>
+<li>🛟 <strong>If it breaks:</strong> Have the app open manually; show captured element list from <code>docs/DEMO-OUTPUT.md</code>.</li>
+</ul>
+<h3>Beat 2 — Generate a test from acceptance criteria (45:00 → 49:00)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Prompt:<blockquote>
+<p>Write a <strong>Playwright test</strong> that verifies this acceptance criterion: &quot;&lt;PASTE the PM story&#39;s acceptance criteria&gt;&quot;. Use resilient selectors.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;The test comes straight from the <strong>PM&#39;s acceptance criteria</strong> — the pipeline comes <strong>full circle</strong>.&quot;</li>
+<li>✅ <strong>Expect:</strong> A generated <code>*.spec.ts</code> test file targeting real selectors.</li>
+<li>🛟 <strong>If it breaks:</strong> Open a pre-written spec in the repo; walk it as &quot;what it generates.&quot;</li>
+</ul>
+<h3>Beat 3 — Run it green (49:00 → 51:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Run the test:<blockquote>
+<p>Run this Playwright test and show the result.  <em>(or <code>npx playwright test &lt;file&gt;</code> in the terminal)</em></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Green. A test written <strong>against the live app</strong>, from the acceptance criteria, in a couple of minutes.&quot;</li>
+<li>✅ <strong>Expect:</strong> Test passes (ideally headed so they see the browser drive).</li>
+<li>🛟 <strong>If it breaks:</strong> Show a prior green run in the terminal history / trace viewer.</li>
+</ul>
+<h3>Beat 4 — Break the UI on purpose (51:30 → 53:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Change a label or selector in the app (e.g., rename the button text or its <code>data-testid</code>), save, re-run.</li>
+<li>🗣 <strong>Say:</strong> &quot;Every UI change normally breaks tests. Let me <strong>break it on purpose</strong> — this is where brittle suites die.&quot;</li>
+<li>✅ <strong>Expect:</strong> The test now <strong>fails</strong>.</li>
+<li>🛟 <strong>If it breaks (i.e., still passes):</strong> Pick a more load-bearing selector; or describe the failure from the staged clip.</li>
+</ul>
+<h3>Beat 5 — Self-heal (53:30 → 58:00)  ← <strong>the moment</strong></h3>
+<ul>
+<li>🖱 <strong>Do:</strong> Prompt:<blockquote>
+<p>This test is failing after a UI change. Inspect the app with Playwright, find what changed, and <strong>fix the test</strong>.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Watch it <strong>diagnose the app, update the selector, and go green again</strong>. Coverage that maintains itself — QA stops being the bottleneck.&quot;</li>
+<li>✅ <strong>Expect:</strong> Copilot inspects, repairs the selector, re-runs → green.</li>
+<li>🛟 <strong>If it breaks:</strong> Play the <strong>pre-recorded self-heal clip</strong>. This is the showstopper — always have the clip ready.</li>
+<li>🗣 <strong>Close:</strong> &quot;Three roles, one Copilot, one pipeline. Let&#39;s zoom back out.&quot;</li>
+</ul>
+<hr>
+<h2>6. Takeaway + get started — 58:00 → 65:00  <em>(slides 15–16)</em></h2>
+<ul>
+<li>⏱ <strong>58:00–61:00</strong> — Slide 15. 🗣 Recap: same Copilot, four connectors, three role wins. &quot;Not three tools — <strong>one teammate on your whole pipeline</strong>.&quot;</li>
+<li>⏱ <strong>61:00–65:00</strong> — Slide 16. 🗣 Four steps to start Monday: connectors → front door → run the pipeline once → pilot with one squad. Show the repo URL. &quot;This runbook <strong>is</strong> the demo you just watched — yours to adapt to a Columbia repo.&quot;</li>
+</ul>
+<hr>
+<h2>7. WorkIQ licensing + Q&amp;A — 65:00 → end</h2>
+<ul>
+<li>🗣 <strong>Brad → Terry:</strong> &quot;On WorkIQ licensing and governance — Terry&#39;s been running that down; Terry, over to you.&quot;</li>
+<li>⚠️ <strong>Do not improvise WorkIQ-via-Copilot billing.</strong> Terry is confirming whether MCP/API usage bills against the 105 M365 Copilot seats or via Copilot credits. Defer specifics to him.</li>
+<li>🗣 <strong>Open Q&amp;A:</strong> invite a PM, a designer, and a QA each to name the first workflow they&#39;d point this at. Use remaining time in the 2-hour slot.</li>
+</ul>
+<hr>
+<h2>Appendix A — Playwright MCP setup</h2>
+<p>Add the Playwright MCP server to <code>.vscode/mcp.json</code> (already included in this repo):</p>
+<pre><code class="language-jsonc">{
+  &quot;servers&quot;: {
+    &quot;figma&quot;:      { &quot;url&quot;: &quot;https://mcp.figma.com/mcp&quot;, &quot;type&quot;: &quot;http&quot; },
+    &quot;playwright&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;@playwright/mcp@latest&quot;] }
+  }
+}
+</code></pre>
+<p>Then, once per machine:</p>
+<pre><code class="language-bash">npx playwright install        # browsers
+npx @playwright/mcp@latest --version   # verify the MCP server resolves
+</code></pre>
+<p>In VS Code, confirm both <code>figma</code> and <code>playwright</code> show up in the agent&#39;s MCP tool list before you present.</p>
+<hr>
+<h2>Appendix B — Recovery kit (keep these one alt-tab away)</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WorkIQ call slow/empty</td>
+<td>Captured summary + PRD in <code>docs/DEMO-OUTPUT.md</code></td>
+</tr>
+<tr>
+<td>GitHub issue creation fails</td>
+<td>Pre-seeded epic + story issues in the repo</td>
+</tr>
+<tr>
+<td>Figma MCP hiccup</td>
+<td>Figma file open on screen + pre-generated screens</td>
+</tr>
+<tr>
+<td>Localization slow</td>
+<td>Pre-generated FR/DE/JA variants saved locally</td>
+</tr>
+<tr>
+<td>Playwright run hangs</td>
+<td>Pre-recorded <strong>self-heal</strong> screen clip</td>
+</tr>
+<tr>
+<td>Everything sideways</td>
+<td>Fall back to the deck&#39;s LIVE-DEMO slides + narrate; you still land the story</td>
+</tr>
+</tbody></table>
+<p><strong>Golden rule:</strong> narrate the outcome, not the spinner. The story survives any single failed call.</p>
+<hr>
+<p><em>Companion to <code>DEMO-RUNBOOK.md</code> (narrative script) and <code>From-Prompt-to-Product-Columbia-AI-Dev-CoP.pptx</code> (deck with timed speaker notes).</em></p>
+</div></div>
+<script>
+const BEATS=[[0,"Welcome + framing","slides 1-3"],[5,"Pipeline + front doors","slides 4-5"],[11,"PM demo — transcript to backlog","LIVE"],[26,"Design demo — Figma create / localize","LIVE"],[42,"QA demo — generate / self-heal","LIVE"],[58,"Takeaway + get started","slides 15-16"],[65,"WorkIQ licensing + Q&A","discussion"]];
+const PAGEKEY="walkthrough";
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+// ---- beat rail ----
+const rail=document.getElementById('rail');
+BEATS.forEach((b,i)=>{const el=document.createElement('div');el.className='b';el.dataset.i=i;
+  el.innerHTML='<span class="t">'+fmt(b[0]*60)+'</span> '+b[1];
+  el.onclick=()=>{setState({running:state.running,startedAt:Date.now(),elapsed:BEATS[i][0]*60});};
+  rail.appendChild(el);});
+// ---- synced timer state ----
+const LS='cop-timer';
+let state=load()||{running:false,startedAt:null,elapsed:0};
+function load(){try{return JSON.parse(localStorage.getItem(LS));}catch(e){return null;}}
+function save(){localStorage.setItem(LS,JSON.stringify(state));}
+const chan=('BroadcastChannel'in window)?new BroadcastChannel('cop-demo'):null;
+function setState(s){state=s;save();if(chan)chan.postMessage({t:'timer',s});render();}
+if(chan)chan.onmessage=(e)=>{if(e.data&&e.data.t==='timer'){state=e.data.s;render();}};
+window.addEventListener('storage',(e)=>{if(e.key===LS){const s=load();if(s){state=s;render();}}});
+function cur(){return state.elapsed+(state.running&&state.startedAt?(Date.now()-state.startedAt)/1000:0);}
+function render(){
+  document.getElementById('clock').textContent=fmt(cur());
+  const m=cur()/60;let idx=-1;for(let i=0;i<BEATS.length;i++){if(m>=BEATS[i][0])idx=i;}
+  document.querySelectorAll('.rail .b').forEach((el,i)=>{el.classList.toggle('active',i===idx);el.classList.toggle('done',i>=0&&i<idx);});
+  const nb=document.getElementById('nowbeat');
+  if(idx<0){nb.textContent=state.running?'Starting…':'Not started';}
+  else{const b=BEATS[idx];nb.innerHTML='Now: <b>'+b[1]+'</b> &middot; '+b[2];}
+  const btn=document.getElementById('startBtn');
+  btn.textContent=state.running?'Pause':(state.elapsed>0?'Resume':'Start');
+  btn.classList.toggle('go',state.running);
+}
+function toggle(){if(state.running){setState({running:false,startedAt:null,elapsed:cur()});}
+  else{setState({running:true,startedAt:Date.now(),elapsed:state.elapsed});}}
+function reset(){setState({running:false,startedAt:null,elapsed:0});}
+document.getElementById('startBtn').onclick=toggle;
+document.getElementById('resetBtn').onclick=reset;
+setInterval(()=>{if(state.running)render();},1000);
+render();
+// ---- copy buttons ----
+function addCopy(el,text){const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=(e)=>{e.stopPropagation();navigator.clipboard.writeText(text.trim());b.textContent='Copied';b.classList.add('ok');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok');},1200);};el.appendChild(b);}
+document.querySelectorAll('.doc blockquote').forEach(bq=>addCopy(bq,bq.innerText));
+document.querySelectorAll('.doc pre').forEach(pre=>addCopy(pre,pre.innerText));
+// ---- persistent per-page checkboxes (marked renders GFM task lists as disabled inputs) ----
+const CK='cop-checks';const store=JSON.parse(localStorage.getItem(CK)||'{}');let cid=0;
+document.querySelectorAll('.doc li').forEach(li=>{
+  const cb=li.querySelector(':scope > input[type=checkbox]');if(!cb)return;
+  li.classList.add('task');const key=PAGEKEY+':c'+(cid++);cb.disabled=false;
+  const span=document.createElement('span');while(cb.nextSibling)span.appendChild(cb.nextSibling);li.appendChild(span);
+  const on=store[key]!==undefined?store[key]:cb.checked;cb.checked=on;li.classList.toggle('checked',on);
+  cb.onchange=()=>{li.classList.toggle('checked',cb.checked);store[key]=cb.checked;localStorage.setItem(CK,JSON.stringify(store));};
+});
+</script>
+</body></html>
