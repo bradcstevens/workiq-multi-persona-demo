@@ -39,6 +39,8 @@ A guided demo showing **GitHub Copilot + WorkIQ** working the whole delivery pip
 
 - [`DEMO-RUNBOOK.md`](DEMO-RUNBOOK.md) — presenter script (validated by `tests/validate_runbook.py`)
 - [`WALKTHROUGH.md`](WALKTHROUGH.md) — click-by-click demo run sheet (what to click / say / how long)
+- [`FIGMA-DEMO.md`](FIGMA-DEMO.md) — **deep-dive guide for the Figma/Design beat** (Contoso file, MCP modes, prompts)
+- [`demo-console.html`](demo-console.html) — interactive presenter console (timer, copy-prompts, checklists)
 - [`docs/DEMO-OUTPUT.md`](docs/DEMO-OUTPUT.md) — captured/representative demo results (fallback during the live demo)
 - [`docs/dashboard-training-guide.md`](docs/dashboard-training-guide.md) — sample artifact Copilot generates from spec + code + design
 - `.vscode/mcp.json` — Figma + Playwright MCP server config

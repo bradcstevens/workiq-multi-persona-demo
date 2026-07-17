@@ -131,7 +131,7 @@ is one feature end-to-end: a **"Size & Fit Finder"** on the product detail page.
 
 ## Act 2: Product Designer (~15 min)
 
-> *"Same backlog — now a designer picks it up. Copilot reads your Figma files directly, so it can create, iterate, and localize from the exact stories the PM just wrote. We'll work in the VS Code agent."*
+> *"Same backlog — now a designer picks it up. Copilot reads your Figma files directly — today the **Contoso** fictitious-assets file — so it can create, iterate, and localize from the exact stories the PM just wrote. We'll work in the VS Code agent. Full step-by-step: see FIGMA-DEMO.md."*
 
 #### Query 1: "Read the Figma design context" <!-- CUSTOMIZE -->
 
@@ -139,7 +139,7 @@ is one feature end-to-end: a **"Size & Fit Finder"** on the product detail page.
 💬 **Talking Point:** "Figma is a first-class source now — Copilot reads the actual file, not a screenshot."
 ⌨️ **Command:**
 
-> Using the Figma file <FIGMA_URL>, describe the product detail page — key components, layout, and design tokens. <!-- CUSTOMIZE FIGMA_URL -->
+> Using the Figma file https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets , describe the pages, frames, key components, and design tokens. *(Or in Figma Dev Mode: "describe my current selection.")* <!-- CUSTOMIZE: Dev Mode vs URL -->
 
 📋 **Expected:** Component names, layout structure, and tokens (colors/spacing) from the real file.
 🔑 **For Executives:** Design context is in the loop — not a static image pasted into a doc.

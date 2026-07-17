@@ -151,32 +151,37 @@ carries cleanly across all three roles. <!-- CUSTOMIZE: swap for a real Columbia
 
 ## 4. DESIGN DEMO — 26:00 → 42:00  *(~16 min live)*  ·  slides 9–11
 
+> **Deep-dive guide:** see [`FIGMA-DEMO.md`](FIGMA-DEMO.md) for the full step-by-step (Figma MCP modes,
+> exact prompts, clicks, fallbacks). This section is the summary.
+
 **Goal:** Copilot + Figma → **create**, **iterate**, **localize** — with **localization as the reliable star**.
-**Surface:** VS Code **agent mode** (or the Copilot app).
-**No file needed from you:** the reliable core reads/localizes a **real screen we already have** (`app/index.html`,
-the seeded Size & Fit Finder). Figma is an *optional* enhancement if your file + MCP are ready in the room.
-**Fallback always available:** pre-staged localized screens in `docs/demo-assets/localized-{en,fr,de,ja}.png`.
+**Surface:** VS Code **agent mode** (or the Copilot app) + the **Figma MCP**.
+**Figma file:** Contoso fictitious-assets — `https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets?node-id=0-1`
+**Brand:** we design against **Contoso** (fictitious) so nothing misrepresents a real product line; the
+built screen is `app/index.html` (Summit Trek Jacket PDP).
+**Fallback always available:** pre-staged screens in `docs/demo-assets/localized-{en,fr,de,ja}.png`.
 
-### Beat 1 — Read a real design (26:00 → 29:00)
-- 🖱 **Do (pick one):**
-  - **A (no file needed):** `Open app/index.html and describe the Size & Fit Finder — its components, layout, and the design tokens (colors, spacing) it uses.`
-  - **B (optional Figma):** `Using the Figma file <FIGMA_URL>, describe the product detail page — components, layout, and tokens.` <!-- CUSTOMIZE FIGMA_URL: only if you have a file + Figma MCP live -->
-- 🗣 **Say:** "Copilot reads the **real design source** — components, layout, tokens — not a screenshot. Whether that's a Figma file or the built screen, design context is in the loop."
-- ✅ **Expect:** Named components, layout structure, and tokens.
-- 🛟 **If it breaks:** Show `app/index.html` on screen and describe it; you're still telling the truth.
+### Beat 1 — Read the real Figma file (26:00 → 29:30)  ← *let Copilot discover it live*
+- 🖱 **Do (Dev Mode / Path A):** Select a Contoso frame in Figma desktop, then:
+  > What do I have selected in Figma? Describe the frames, key components, and the design tokens (colors, type, spacing).
+- 🖱 **Do (URL / Path B):**
+  > Using the Figma file https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets , describe the pages, frames, components, and design tokens. <!-- CUSTOMIZE: Dev Mode vs URL -->
+- 🗣 **Say:** "I won't tell you what's in the file — watch **Copilot read it**. Real frames, components, and tokens from Figma, not a screenshot."
+- ✅ **Expect:** Contoso frames + a **design-token list**; read two token names aloud.
+- 🛟 **If it breaks:** Open the file in Figma on screen and narrate it.
 
-### Beat 2 — Create / adjust from a user story (29:00 → 33:30)
+### Beat 2 — Create on-brand from the PM story (29:30 → 33:30)
 - 🖱 **Do:**
-  > Using story #15's acceptance criteria, propose an on-brand variation of the Size & Fit Finder (e.g., an inline vs. modal layout), keeping the existing components and tokens. <!-- CUSTOMIZE -->
-- 🗣 **Say:** "The designer didn't start from zero — they started from the **PM's story**. Same feature, next stage, same design system."
-- ✅ **Expect:** A described/generated variation consistent with the tokens.
-- 🛟 **If it breaks:** Show the seeded finder as the "created" screen; emphasize the story → design link.
+  > Using these Contoso design tokens, design the Size & Fit Finder for the Summit Trek Jacket PDP that satisfies story #15 (height + usual size + fit preference → recommended size + confidence badge). Keep it on-brand; output the component structure and CSS variables. <!-- CUSTOMIZE -->
+- 🗣 **Say:** "The designer started from the **PM's story** *and* the **brand in Figma** — same feature, next stage, automatically on-brand."
+- ✅ **Expect:** A finder component referencing Contoso tokens (matches `app/index.html`).
+- 🛟 **If it breaks:** Show `app/index.html` — "here's that design, built."
 
 ### Beat 3 — Iterate in natural language (33:30 → 36:30)
-- 🖱 **Do:** One or two refinements:
-  > Tighten the spacing to the 8px grid, add an **empty state**, and make the primary CTA use our brand accent token.
-- 🗣 **Say:** "Iteration in **plain language** — and the **design system stays the source of truth**, so it can't drift off-brand."
-- ✅ **Expect:** Updated design reflecting the changes (the seeded screen already has an empty state + accent CTA to point at).
+- 🖱 **Do:**
+  > Tighten the spacing to the 8px grid, add an **empty state**, and make the primary CTA use the Contoso brand accent token.
+- 🗣 **Say:** "Iteration in **plain language** — the **Figma design system stays the source of truth**, so it can't drift off-brand."
+- ✅ **Expect:** Updated design; point at the empty state + accent CTA already in `app/index.html`.
 - 🛟 **If it breaks:** Make ONE small change only; if slow, describe the before/after from staged assets.
 
 ### Beat 4 — Localize across markets (36:30 → 40:30)  ← **headline for a global brand**

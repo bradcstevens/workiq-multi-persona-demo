@@ -100,6 +100,7 @@ pre .copy{top:8px;right:8px}
 <div class="hint">Timer tracks the master run-of-show &mdash; the highlighted chip is where you should be. Prompts have a <b>Copy</b> button. Checklists persist in this browser.</div>
 <div class="tabs">
   <div class="tab active" data-tab="walk" onclick="showTab('walk')">&#9654; Walkthrough (run sheet)</div>
+  <div class="tab" data-tab="figm" onclick="showTab('figm')">&#9998; Figma deep-dive</div>
   <div class="tab" data-tab="runb" onclick="showTab('runb')">&#9636; Runbook (script)</div>
 </div>
 <div class="wrap">
@@ -323,40 +324,48 @@ There is generous room in the 2-hour invite — Q&amp;A can breathe.</p>
 </ul>
 <hr>
 <h2>4. DESIGN DEMO — 26:00 → 42:00  <em>(~16 min live)</em>  ·  slides 9–11</h2>
+<blockquote>
+<p><strong>Deep-dive guide:</strong> see <a href="FIGMA-DEMO.md"><code>FIGMA-DEMO.md</code></a> for the full step-by-step (Figma MCP modes,
+exact prompts, clicks, fallbacks). This section is the summary.</p>
+</blockquote>
 <p><strong>Goal:</strong> Copilot + Figma → <strong>create</strong>, <strong>iterate</strong>, <strong>localize</strong> — with <strong>localization as the reliable star</strong>.
-<strong>Surface:</strong> VS Code <strong>agent mode</strong> (or the Copilot app).
-<strong>No file needed from you:</strong> the reliable core reads/localizes a <strong>real screen we already have</strong> (<code>app/index.html</code>,
-the seeded Size &amp; Fit Finder). Figma is an <em>optional</em> enhancement if your file + MCP are ready in the room.
-<strong>Fallback always available:</strong> pre-staged localized screens in <code>docs/demo-assets/localized-{en,fr,de,ja}.png</code>.</p>
-<h3>Beat 1 — Read a real design (26:00 → 29:00)</h3>
+<strong>Surface:</strong> VS Code <strong>agent mode</strong> (or the Copilot app) + the <strong>Figma MCP</strong>.
+<strong>Figma file:</strong> Contoso fictitious-assets — <code>https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets?node-id=0-1</code>
+<strong>Brand:</strong> we design against <strong>Contoso</strong> (fictitious) so nothing misrepresents a real product line; the
+built screen is <code>app/index.html</code> (Summit Trek Jacket PDP).
+<strong>Fallback always available:</strong> pre-staged screens in <code>docs/demo-assets/localized-{en,fr,de,ja}.png</code>.</p>
+<h3>Beat 1 — Read the real Figma file (26:00 → 29:30)  ← <em>let Copilot discover it live</em></h3>
 <ul>
-<li>🖱 <strong>Do (pick one):</strong><ul>
-<li><strong>A (no file needed):</strong> <code>Open app/index.html and describe the Size &amp; Fit Finder — its components, layout, and the design tokens (colors, spacing) it uses.</code></li>
-<li><strong>B (optional Figma):</strong> <code>Using the Figma file &lt;FIGMA_URL&gt;, describe the product detail page — components, layout, and tokens.</code> <!-- CUSTOMIZE FIGMA_URL: only if you have a file + Figma MCP live --></li>
-</ul>
-</li>
-<li>🗣 <strong>Say:</strong> &quot;Copilot reads the <strong>real design source</strong> — components, layout, tokens — not a screenshot. Whether that&#39;s a Figma file or the built screen, design context is in the loop.&quot;</li>
-<li>✅ <strong>Expect:</strong> Named components, layout structure, and tokens.</li>
-<li>🛟 <strong>If it breaks:</strong> Show <code>app/index.html</code> on screen and describe it; you&#39;re still telling the truth.</li>
-</ul>
-<h3>Beat 2 — Create / adjust from a user story (29:00 → 33:30)</h3>
-<ul>
-<li>🖱 <strong>Do:</strong><blockquote>
-<p>Using story #15&#39;s acceptance criteria, propose an on-brand variation of the Size &amp; Fit Finder (e.g., an inline vs. modal layout), keeping the existing components and tokens. <!-- CUSTOMIZE --></p>
+<li>🖱 <strong>Do (Dev Mode / Path A):</strong> Select a Contoso frame in Figma desktop, then:<blockquote>
+<p>What do I have selected in Figma? Describe the frames, key components, and the design tokens (colors, type, spacing).</p>
 </blockquote>
 </li>
-<li>🗣 <strong>Say:</strong> &quot;The designer didn&#39;t start from zero — they started from the <strong>PM&#39;s story</strong>. Same feature, next stage, same design system.&quot;</li>
-<li>✅ <strong>Expect:</strong> A described/generated variation consistent with the tokens.</li>
-<li>🛟 <strong>If it breaks:</strong> Show the seeded finder as the &quot;created&quot; screen; emphasize the story → design link.</li>
+<li>🖱 <strong>Do (URL / Path B):</strong><blockquote>
+<p>Using the Figma file <a href="https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets">https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets</a> , describe the pages, frames, components, and design tokens. <!-- CUSTOMIZE: Dev Mode vs URL --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;I won&#39;t tell you what&#39;s in the file — watch <strong>Copilot read it</strong>. Real frames, components, and tokens from Figma, not a screenshot.&quot;</li>
+<li>✅ <strong>Expect:</strong> Contoso frames + a <strong>design-token list</strong>; read two token names aloud.</li>
+<li>🛟 <strong>If it breaks:</strong> Open the file in Figma on screen and narrate it.</li>
+</ul>
+<h3>Beat 2 — Create on-brand from the PM story (29:30 → 33:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Using these Contoso design tokens, design the Size &amp; Fit Finder for the Summit Trek Jacket PDP that satisfies story #15 (height + usual size + fit preference → recommended size + confidence badge). Keep it on-brand; output the component structure and CSS variables. <!-- CUSTOMIZE --></p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;The designer started from the <strong>PM&#39;s story</strong> <em>and</em> the <strong>brand in Figma</strong> — same feature, next stage, automatically on-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> A finder component referencing Contoso tokens (matches <code>app/index.html</code>).</li>
+<li>🛟 <strong>If it breaks:</strong> Show <code>app/index.html</code> — &quot;here&#39;s that design, built.&quot;</li>
 </ul>
 <h3>Beat 3 — Iterate in natural language (33:30 → 36:30)</h3>
 <ul>
-<li>🖱 <strong>Do:</strong> One or two refinements:<blockquote>
-<p>Tighten the spacing to the 8px grid, add an <strong>empty state</strong>, and make the primary CTA use our brand accent token.</p>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Tighten the spacing to the 8px grid, add an <strong>empty state</strong>, and make the primary CTA use the Contoso brand accent token.</p>
 </blockquote>
 </li>
-<li>🗣 <strong>Say:</strong> &quot;Iteration in <strong>plain language</strong> — and the <strong>design system stays the source of truth</strong>, so it can&#39;t drift off-brand.&quot;</li>
-<li>✅ <strong>Expect:</strong> Updated design reflecting the changes (the seeded screen already has an empty state + accent CTA to point at).</li>
+<li>🗣 <strong>Say:</strong> &quot;Iteration in <strong>plain language</strong> — the <strong>Figma design system stays the source of truth</strong>, so it can&#39;t drift off-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> Updated design; point at the empty state + accent CTA already in <code>app/index.html</code>.</li>
 <li>🛟 <strong>If it breaks:</strong> Make ONE small change only; if slow, describe the before/after from staged assets.</li>
 </ul>
 <h3>Beat 4 — Localize across markets (36:30 → 40:30)  ← <strong>headline for a global brand</strong></h3>
@@ -496,6 +505,217 @@ npx @playwright/mcp@latest --version   # verify the MCP server resolves
 <hr>
 <p><em>Companion to <code>DEMO-RUNBOOK.md</code> (narrative script) and <code>From-Prompt-to-Product-Columbia-AI-Dev-CoP.pptx</code> (deck with timed speaker notes).</em></p>
 </div>
+  <div class="doc" id="figm"><h1>Figma Demo Guide — Design beat (deep dive)</h1>
+<blockquote>
+<p><strong>The detailed run sheet for the Product Designer beat</strong> of the AI Dev CoP demo.
+Anchored on the <strong>Contoso fictitious-assets</strong> Figma file (safe, fictitious brand) so the
+Design → QA hand-off stays on one coherent product: the <strong>Summit Trek Jacket</strong> PDP and its
+<strong>Size &amp; Fit Finder</strong>.</p>
+<p>Companion to <code>WALKTHROUGH.md</code> (§4 Design) and <code>DEMO-RUNBOOK.md</code> (Act 2).</p>
+</blockquote>
+<p><strong>Figma file:</strong> <code>https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets?node-id=0-1</code>
+<strong>Feature under design:</strong> Size &amp; Fit Finder on the Summit Trek Jacket PDP (Contoso Outdoor).
+<strong>Target time:</strong> ~16 min live (26:00 → 42:00 on the master clock).</p>
+<hr>
+<h2>0. Why Contoso (say this if asked)</h2>
+<blockquote>
+<p>&quot;We&#39;re designing against <strong>Contoso</strong>, our standard <em>fictitious</em> brand — so nothing on screen
+misrepresents a real product line. The pattern is identical to what you&#39;d do on your own Figma.&quot;</p>
+</blockquote>
+<p>This keeps the demo safe to show while proving the exact workflow.</p>
+<hr>
+<h2>1. Two ways Copilot reads Figma — pick your path</h2>
+<p>There are <strong>two</strong> Figma MCP servers. Know which one you&#39;re using before you present.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Server</th>
+<th>How it reads</th>
+<th>Best when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A. Dev Mode MCP (local)</strong></td>
+<td><code>http://127.0.0.1:3845/mcp</code></td>
+<td>Reads the <strong>current selection</strong> in the Figma <strong>desktop</strong> app</td>
+<td>You have Figma desktop open + can select frames — richest output (code, variables, images)</td>
+</tr>
+<tr>
+<td><strong>B. Remote MCP (URL)</strong></td>
+<td><code>https://mcp.figma.com/mcp</code></td>
+<td>Reads a node <strong>by URL</strong></td>
+<td>You only have a link; no desktop app</td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>.mcp.json</code> (repo root) points at <strong>A</strong> (local, for Copilot CLI).</li>
+<li><code>.vscode/mcp.json</code> includes <strong>both</strong> figma (remote) + playwright (for VS Code agent).</li>
+<li><strong>Recommendation for this demo:</strong> use <strong>Path A</strong> (Dev Mode MCP) if Figma desktop is installed and
+you can open the Contoso file — the selection-based flow is the most impressive. Fall back to <strong>Path B</strong>
+(URL) otherwise.</li>
+</ul>
+<h3>Enable Path A (do this in pre-flight)</h3>
+<ol>
+<li>Open <strong>Figma desktop</strong> and open the Contoso file.</li>
+<li>Top-right: switch to <strong>Dev Mode</strong> (the <code>&lt;/&gt;</code> toggle) — Dev Mode MCP requires it.</li>
+<li>Figma menu → <strong>Preferences → Enable Dev Mode MCP Server</strong> (starts the local server on <code>:3845</code>).</li>
+<li>In VS Code / Copilot, confirm the <code>figma</code> MCP tools appear (e.g. <code>get_code</code>, <code>get_image</code>, <code>get_variable_defs</code>, <code>get_metadata</code>).</li>
+<li>Quick check: select any frame in Figma, then ask Copilot <em>&quot;What have I got selected in Figma?&quot;</em> — it should describe it.</li>
+</ol>
+<blockquote>
+<p>If <code>:3845</code> isn&#39;t reachable, you&#39;re not in Dev Mode or the server isn&#39;t enabled. Use Path B.</p>
+</blockquote>
+<hr>
+<h2>2. Pre-flight (Design-specific) — do before the room joins</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Figma <strong>desktop</strong> open on the <strong>Contoso fictitious-assets</strong> file (Dev Mode + MCP enabled) — Path A.
+<em>(Or just have the file URL ready — Path B.)</em></li>
+<li><input disabled="" type="checkbox"> In Copilot, confirm the <code>figma</code> MCP tools are listed alongside <code>playwright</code>.</li>
+<li><input disabled="" type="checkbox"> Open <code>app/index.html</code> (the built <strong>Summit Trek Jacket</strong> PDP) in a browser tab — this is the
+&quot;already-built&quot; screen you design <em>toward</em> and localize.</li>
+<li><input disabled="" type="checkbox"> Have the fallback screens handy: <code>docs/demo-assets/localized-{en,fr,de,ja}.png</code>.</li>
+<li><input disabled="" type="checkbox"> Keep the PM story on your clipboard: <strong>#15 — Size recommendation from shopper inputs</strong> (its acceptance criteria drive Design and QA).</li>
+</ul>
+<hr>
+<h2>3. The beat, step by step</h2>
+<blockquote>
+<p>Master clock 26:00 → 42:00. Each beat has 🖱 Do · 🗣 Say · ✅ Expect · 🛟 Fallback.</p>
+</blockquote>
+<h3>Beat 1 — Read the real Figma file (26:00 → 29:30)  ·  <em>the reveal</em></h3>
+<p>Rather than claim what&#39;s in the file, <strong>let Copilot discover it live</strong> — that&#39;s a strong moment.</p>
+<ul>
+<li>🖱 <strong>Do (Path A):</strong> In Figma desktop, click the top-level page/frame for the Contoso brand
+(e.g. the cover or a product/brand frame). Then in Copilot:<blockquote>
+<p>What do I have selected in Figma? Describe the frames, key components, and the design tokens (colors, type, spacing) it uses.</p>
+</blockquote>
+</li>
+<li>🖱 <strong>Do (Path B):</strong> <blockquote>
+<p>Using the Figma file <a href="https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets">https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets</a> , describe the pages and frames, the key components, and the design tokens (colors, type styles, spacing).</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;I&#39;m not going to tell you what&#39;s in the file — watch <strong>Copilot read it</strong>. It&#39;s pulling the
+real frames, components, and design tokens straight from Figma, not a screenshot.&quot;</li>
+<li>✅ <strong>Expect:</strong> A description of the Contoso frames + a <strong>design-token list</strong> (brand colors, type styles).
+Read two or three token names aloud so the room believes it&#39;s the real file.</li>
+<li>🛟 <strong>Fallback:</strong> If the MCP hiccups, open the file on screen in Figma and narrate it, then continue with the tokens you can see.</li>
+</ul>
+<h3>Beat 2 — Pull the brand into the feature (29:30 → 33:30)  ·  <em>create, on-brand</em></h3>
+<p>Now connect Figma → the PM&#39;s story. You&#39;re designing the Size &amp; Fit Finder <strong>in Contoso&#39;s brand</strong>.</p>
+<ul>
+<li>🖱 <strong>Do (Path A):</strong> Select the <strong>Contoso brand/color frame</strong> (or a button/component) in Figma, then:<blockquote>
+<p>Using these Contoso design tokens, design the <strong>Size &amp; Fit Finder</strong> panel for the Summit Trek Jacket PDP that satisfies story #15: height + usual size + fit preference → a recommended size with a confidence badge. Keep it on-brand — reuse the Contoso colors, type, and button style. Output the component structure and the CSS variables it should use.</p>
+</blockquote>
+</li>
+<li>🖱 <strong>Do (Path B):</strong> same prompt, prefixed with the file URL.</li>
+<li>🗣 <strong>Say:</strong> &quot;The designer didn&#39;t start from a blank canvas — they started from the <strong>PM&#39;s story</strong> <em>and</em>
+the <strong>brand in Figma</strong>. Same feature, next stage, automatically on-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> A described/generated finder component that references the Contoso tokens (colors/type),
+matching the built screen in <code>app/index.html</code>.</li>
+<li>🛟 <strong>Fallback:</strong> Show <code>app/index.html</code> — &quot;here&#39;s that design built&quot; — and point at the accent CTA + tokens.</li>
+</ul>
+<h3>Beat 3 — Iterate in natural language (33:30 → 36:30)</h3>
+<ul>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Tighten spacing to the 8px grid, add an <strong>empty state</strong> before inputs are filled, and make the primary CTA use the Contoso brand accent token. Keep it consistent with the Figma components.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;Iteration in <strong>plain language</strong> — and the <strong>Figma design system stays the source of truth</strong>,
+so it can&#39;t drift off-brand.&quot;</li>
+<li>✅ <strong>Expect:</strong> Updated structure/preview reflecting the changes. Point at the empty state + accent CTA
+that already exist in <code>app/index.html</code>.</li>
+<li>🛟 <strong>Fallback:</strong> Make one change only; describe before/after from the built screen.</li>
+</ul>
+<h3>Beat 4 — Localize across markets (36:30 → 40:30)  ·  <strong>the headline</strong></h3>
+<p>The crowd-pleaser for a global brand — and it&#39;s <strong>bulletproof</strong> because the fallback is pre-generated.</p>
+<ul>
+<li>🖱 <strong>Do:</strong><blockquote>
+<p>Localize the Size &amp; Fit Finder into <strong>French, German, and Japanese</strong> — translate the labels, button,
+result, and confidence text — keeping layout integrity for longer strings (watch German). Base it on
+<code>app/index.html</code>.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;This is normally the <strong>slowest, most manual hand-off</strong> in global design — re-drawing every
+screen per market. Watch: <strong>every market, same design, no re-drawing.</strong>&quot;</li>
+<li>✅ <strong>Expect:</strong> Localized variants; call out <strong>German</strong> (longest strings) holding the layout.</li>
+<li>🛟 <strong>Fallback (already staged):</strong> Show <code>docs/demo-assets/localized-de.png</code>, <code>-fr.png</code>, <code>-ja.png</code>
+(and <code>-en.png</code> for reference). These are pre-rendered from the real app — the beat cannot hard-fail.</li>
+</ul>
+<h3>Beat 5 (optional) — Design → code (40:30 → 42:00)</h3>
+<ul>
+<li>🖱 <strong>Do (Path A is best — Dev Mode returns code):</strong> Select the finder frame in Figma, then:<blockquote>
+<p>Generate the front-end code for this selected Figma frame, matching the design tokens, and reconcile it with <code>app/index.html</code>.</p>
+</blockquote>
+</li>
+<li>🗣 <strong>Say:</strong> &quot;When you&#39;re ready, the same agent <strong>bridges design to code</strong> — Figma frame to a real
+component. Now QA has to keep up, and Copilot helps there too.&quot;</li>
+<li>🛟 <strong>Fallback / low time:</strong> Skip; say the bridge exists and move to QA.</li>
+</ul>
+<hr>
+<h2>4. Hand-off to QA (say at 42:00)</h2>
+<blockquote>
+<p>&quot;The Size &amp; Fit Finder is designed in Contoso&#39;s brand and localized for three markets. It&#39;s built
+in <code>app/index.html</code>. Now watch QA generate tests for it — from the <strong>same acceptance criteria</strong>
+the PM wrote in story #15.&quot;</p>
+</blockquote>
+<p>This is the through-line: <strong>PM story #15 → Design (this beat) → QA test</strong>. One feature, three roles.</p>
+<hr>
+<h2>5. Prompt cheat-sheet (copy/paste)</h2>
+<pre><code class="language-text"># Beat 1 — read the file (Path B / URL)
+Using the Figma file https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets ,
+describe the pages and frames, the key components, and the design tokens (colors, type styles, spacing).
+
+# Beat 1 — read the selection (Path A / Dev Mode)
+What do I have selected in Figma? Describe the frames, key components, and the design tokens.
+
+# Beat 2 — create on-brand
+Using these Contoso design tokens, design the Size &amp; Fit Finder panel for the Summit Trek Jacket PDP
+that satisfies story #15 (height + usual size + fit preference -&gt; recommended size + confidence badge).
+Keep it on-brand: reuse the Contoso colors, type, and button style. Output the component structure and CSS variables.
+
+# Beat 3 — iterate
+Tighten spacing to the 8px grid, add an empty state, and make the primary CTA use the Contoso brand accent token.
+
+# Beat 4 — localize
+Localize the Size &amp; Fit Finder into French, German, and Japanese - translate labels, button, result,
+and confidence text - keeping layout integrity for longer strings. Base it on app/index.html.
+
+# Beat 5 — design to code (Path A)
+Generate the front-end code for this selected Figma frame, matching the design tokens, and reconcile it with app/index.html.
+</code></pre>
+<hr>
+<h2>6. Fallback matrix (Design beat cannot hard-fail)</h2>
+<table>
+<thead>
+<tr>
+<th>If this fails</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dev Mode MCP (<code>:3845</code>) unreachable</td>
+<td>Switch to Path B (URL prompt) — same beats</td>
+</tr>
+<tr>
+<td>Remote MCP can&#39;t read the URL</td>
+<td>Open the file in Figma on screen and narrate; use tokens you can see</td>
+</tr>
+<tr>
+<td>&quot;Create&quot; output is thin</td>
+<td>Show <code>app/index.html</code> as &quot;the design, built&quot;</td>
+</tr>
+<tr>
+<td>Localization is slow</td>
+<td>Show <code>docs/demo-assets/localized-{de,fr,ja}.png</code> (pre-staged)</td>
+</tr>
+<tr>
+<td>Everything Figma is down</td>
+<td>Do the whole beat against <code>app/index.html</code> + the staged localized screens; the story still lands</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>Pairs with <code>WALKTHROUGH.md</code> (§4) and <code>DEMO-RUNBOOK.md</code> (Act 2). Brand is fictitious (Contoso) by design.</em></p>
+</div>
   <div class="doc" id="runb"><h1>From Prompt to Product — Copilot for PM, Design &amp; QA</h1>
 <blockquote>
 <p><strong>Guided Demo Runbook</strong> — GitHub Copilot + WorkIQ across <strong>Product Management, Product Design, and Quality Engineering</strong>
@@ -630,14 +850,14 @@ Using Playwright, open <APP_URL> and list the interactive elements <em>(Playwrig
 <hr>
 <h2>Act 2: Product Designer (~15 min)</h2>
 <blockquote>
-<p><em>&quot;Same backlog — now a designer picks it up. Copilot reads your Figma files directly, so it can create, iterate, and localize from the exact stories the PM just wrote. We&#39;ll work in the VS Code agent.&quot;</em></p>
+<p><em>&quot;Same backlog — now a designer picks it up. Copilot reads your Figma files directly — today the <strong>Contoso</strong> fictitious-assets file — so it can create, iterate, and localize from the exact stories the PM just wrote. We&#39;ll work in the VS Code agent. Full step-by-step: see FIGMA-DEMO.md.&quot;</em></p>
 </blockquote>
 <h4>Query 1: &quot;Read the Figma design context&quot; <!-- CUSTOMIZE --></h4>
 <p>🎯 <strong>Goal:</strong> Show Copilot reading the real Figma file through the Figma MCP.
 💬 <strong>Talking Point:</strong> &quot;Figma is a first-class source now — Copilot reads the actual file, not a screenshot.&quot;
 ⌨️ <strong>Command:</strong></p>
 <blockquote>
-<p>Using the Figma file <FIGMA_URL>, describe the product detail page — key components, layout, and design tokens. <!-- CUSTOMIZE FIGMA_URL --></p>
+<p>Using the Figma file <a href="https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets">https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets</a> , describe the pages, frames, key components, and design tokens. <em>(Or in Figma Dev Mode: &quot;describe my current selection.&quot;)</em> <!-- CUSTOMIZE: Dev Mode vs URL --></p>
 </blockquote>
 <p>📋 <strong>Expected:</strong> Component names, layout structure, and tokens (colors/spacing) from the real file.
 🔑 <strong>For Executives:</strong> Design context is in the loop — not a static image pasted into a doc.</p>

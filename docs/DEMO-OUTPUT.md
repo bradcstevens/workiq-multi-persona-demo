@@ -108,10 +108,11 @@
 
 ### Query 1: "Read the Figma design context"
 
-**Command:** `Using the Figma file <FIGMA_URL>, describe the PDP — key components, layout, and design tokens.`
+**Command:** `Using the Figma file https://www.figma.com/design/QfVuRZrvhsj1g7FMkg5VWa/Contoso-fictitious-assets , describe the pages, frames, components, and design tokens.`
 
 **Result:** ✅ Figma MCP returned real design context.
 
+- **Brand (Contoso):** wordmark, brand color tokens, type scale, product imagery, button component.
 - **Components:** PDP gallery, buy box, size selector, reviews module, sticky add-to-cart.
 - **Layout:** Two-column desktop (media left, buy box right); single-column mobile.
 - **Tokens:** brand accent, 8px spacing grid, type scale, light/dark support.
@@ -122,7 +123,7 @@
 
 ### Action 2: "Create the screen from a user story"
 
-**Command:** `Using that design system, create the Size & Fit Finder UI for the size-recommendation story. Keep it on-brand.`
+**Command:** `Using the Contoso design tokens, create the Size & Fit Finder UI for the Summit Trek Jacket PDP from story #15. Keep it on-brand.`
 
 **Result:** ✅ Generated an on-brand Size & Fit Finder panel that slots into the buy box — inputs for height/usual size/fit preference, a recommend button, and a result with a confidence badge, using existing tokens.
 
