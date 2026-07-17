@@ -1,6 +1,9 @@
-# Demo Run Output — WorkIQ MCP + GitHub Copilot CLI
+# Demo Run Output — Copilot for PM · Design · QA
 
-> **Generated:** 2026-04-15 | **Status:** All queries executed successfully
+> **Representative captured results** for the *From Prompt to Product* demo.
+> Use this as your **fallback** during the live session: if a call is slow or empty,
+> narrate the captured output here and keep moving.
+> Demo thread: a **"Size & Fit Finder"** on the product detail page. <!-- CUSTOMIZE for your tenant/repo/app -->
 
 ---
 
@@ -8,270 +11,234 @@
 
 ### Step 1: Accept the WorkIQ EULA
 
-**Command:** `Accept the WorkIQ EULA at https://github.com/microsoft/work-iq-mcp`
+**Command:** `Accept the WorkIQ EULA at https://github.com/microsoft/work-iq`
 
-**Result:** ✅ EULA accepted. Full access to WorkIQ tools granted.
+**Result:** ✅ EULA accepted. WorkIQ tools available.
 
----
+### Step 2: Verify the four connectors
 
-### Step 2: "What meetings do I have today?"
-
-**Command:** `What meetings do I have today?`
-
-**Result:** ✅ 6 meetings returned
-
-| Time | Meeting | Type |
-|------|---------|------|
-| 12:00 AM – 1:00 AM | Tech Elevate: AI Apps and Agents Series | Past |
-| 4:00 PM – 4:30 PM | Suyash & Brad Sync \| GitHub CLI | Past |
-| 5:30 PM – 6:00 PM | Jaxxon Account Sync | Teams |
-| 6:00 PM – 6:30 PM | Internal – Levis WorkIQ MCP + GH Copilot CLI Demo Prep | Teams |
-| 7:30 PM – 8:00 PM | Sync with John Tran – GitHub Copilot SSO | Teams (external) |
-| 9:00 PM – 10:00 PM | Levis WorkIQ MCP setup for GitHub Copilot CLI + Demo | Teams (external) |
+| Connector | Probe | Result |
+|-----------|-------|--------|
+| WorkIQ (M365) | "What meetings do I have today?" | ✅ Calendar returned |
+| GitHub | "What issues are open in this repo?" | ✅ Open issues returned |
+| Figma | "Describe the components in this Figma file" | ✅ Components + tokens returned |
+| Playwright | "Open the app and list interactive elements" | ✅ Live elements returned |
 
 ---
 
-## Act 1: Software Engineer
+## Act 1: Product Manager
 
-### Query 1: "What PRs need my review?"
+### Query 1: "Summarize last week's product planning meeting"
 
-**Command:** `What PRs need my review?`
+**Command:** `Using WorkIQ, summarize last week's product planning meeting — key decisions, feature requests, and owners.`
 
-**Result:** ✅ GitHub MCP queried for open PRs with review requests. Returned PR data from configured repositories.
+**Result:** ✅ WorkIQ returned a structured summary from the meeting transcript.
 
----
-
-### Query 2: "Were there any emails or Teams messages about architecture changes?"
-
-**Command:** `Were there any emails or Teams messages discussing architecture changes, auth refactors, or code reviews in the last week?`
-
-**Result:** ✅ WorkIQ returned cross-channel communication context
-
-**Emails Found:**
-- **Email from Terry Kang (last Tuesday)** — Shared instruction files used by a Microsoft Product Group for GitHub Copilot CLI and agentic software development, including `Agents.md`, `Skill.md`, and `Critique skill.md`. Content focuses on coding instructions, spec-writing skills, and agent-based development practices.
-
-**Teams Messages:** No matching discussions found for architecture/auth/code review topics in the last week.
-
-**Key Demo Point:** WorkIQ bridges code and communication — decision context from emails is now accessible alongside PRs.
-
----
-
-### Query 3: "Summarize what I worked on last week between WorkIQ and GitHub"
-
-**Command:** `Summarize what I worked on last week across emails, meetings, and chats as well as GitHub repos, actions, PRs, issues, etc.`
-
-**Result:** ✅ WorkIQ returned a comprehensive cross-source weekly summary
-
-#### 1. AI Gateway & API Management (Williams-Sonoma / WSI)
-- Multiple working sessions evaluating Azure APIM as a unified AI gateway
-- Framed pragmatic hybrid approaches (APIM for auth + Python router like LiteLLM for routing/transform)
-- Agreed on next steps: internal architecture doc review, APIM policy training, follow-up demos
-
-#### 2. Levi's (LS&Co) – Agentic SDLC & Developer Productivity
-- EBC follow-up sessions on agents.md files, skills, memory systems, human-in-the-loop governance
-- Positioning of Teams + GitHub Copilot integration for PR reviews, documentation capture
-- Engineering office hours and GIS bi-weekly syncs
-
-#### 3. Crocs – AI Factory & Data Strategy
-- Weekly sync and data deep-dive: parallel AI delivery + data strategy
-- Workshop planning, governance, and upsell opportunities tied to data estate modernization
-
-#### 4. Columbia Sportswear (CSC) – Agentic AI, SAP, and PM Use Cases
-- Agentic AI discussions for Product/Program Management use cases
-- Microsoft + SAP deep dive on AI and enterprise systems integration
-
-#### 5. Nordstrom – AI Meeting Prep & Bi-Weekly Sync
-- Internal prep and bi-weekly AI syncs for messaging, stakeholders, and technical direction
-
-#### 6. Internal Leadership, Enablement & Community
-- Pod 16 sync and RCG Majors SE team meeting (hiring, Connect timelines, FabCon guidance)
-- RCG CAIP SE Q4 All Hands: builder culture, agent platforms, Nexus contributions
-- Software SE & GBB community, AI governance enablement sessions
-
-**Key Demo Point:** Standup prep drops from 30 minutes to 30 seconds — both MCPs auto-orchestrate to give a complete picture.
-
----
-
-### Query 4: "What did we decide about infrastructure and architecture between WorkIQ, and GitHub? I'm making sure I didnt miss any gaps"
-
-**Command:** `What did we decide in any recent architecture review meeting about infrastructure changes, database migrations, or API management?`
-
-**Result:** ✅ WorkIQ extracted explicit decisions from meeting transcripts
-
-**Confirmed Decisions:**
-
-1. **API Management (AI Gateway)**
-   - Proceed with simplified API gateway approach for MVP/POC
-   - APIM used primarily as a gateway/facade (not full intelligent routing)
-   - JWT token policies for authentication via APIM
-   - Avoid over-engineering advanced routing/transformation upfront
-
-2. **No Immediate APIM Migration**
-   - APIM limitations accepted (XML-based policies, manual routing)
-   - Team agreed to review architecture docs and build POC first
-   - Follow-up decision after internal review and POC results
-
-3. **Infrastructure & Database Migrations**
-   - No infrastructure changes or database migrations were approved in recent reviews
-   - Focus remains on API gateway design, authentication, and AI model integration
-
-**Key Demo Point:** Meeting decisions become institutional memory, not tribal knowledge.
-
----
-
-## Act 2: Product Manager
-
-### Scenario 1: Meeting → Epic & Stories (WorkIQ + GitHub Issues)
-
-#### Query 1: "Summarize the product planning meeting between WorkIQ and GitHub"
-
-**Command:** `Summarize the key decisions and feature requests from the most recent product planning or strategy meeting last week`
-
-**Result:** ✅ WorkIQ returned structured planning outcomes from Levi's Agentic Software Development workshop
-
-**Key Decisions:**
-1. **Proceed with two-workshop structure** — Workshop 1 requires further use case clarification and data preparation; Workshop 2 focuses on tool setup and breakout execution using PDP framework
-2. **Identify and document data sources** before Workshop 1 due to legacy system readiness uncertainty
-3. **Schedule follow-up meeting** with Nic Courdy, Carmi, and Microsoft stakeholders for open questions on Assertify data ingestion
-4. **Share internal discussion deck (PDF)** for broader review before finalizing workshop content
+**Key Decisions (representative):**
+1. **Ship a Size & Fit Finder on the PDP** — reduce returns driven by sizing uncertainty.
+2. **Start with apparel; footwear is a fast-follow** — scope the MVP to tops/bottoms.
+3. **Localize for EU + JP at launch** — sizing conventions differ by market.
 
 **Feature Requests:**
-- *Guided Size Updates (SizePro)* — triggered by analyst prompts
-- *Out-of-Stock Recovery Agent* for Levi.com — recommend alternatives or notifications
-- *Assortment Planning Assistant (Assortify)* — answer performance and inventory questions via natural language
-- *Tool access requirements* — M365 Copilot, Researcher, and Analyst agents confirmed
-- *Copilot Studio limitations acknowledged* — not well-suited for Excel-based agent scenarios; need to reassess data architecture
+- Size recommendation from a few inputs (height, usual size, fit preference)
+- Fit confidence indicator and a size chart fallback
+- Analytics hook to measure return-rate impact
 
-**Key Demo Point:** Meeting decisions are captured and structured automatically — no manual note-taking required.
+**Owners:** Product (PDP squad) leads; Design + QA engaged from sprint one.
 
----
-
-#### Action 2: "Create an Epic and user stories from the meeting"
-
-**Command:** `Based on the meeting decisions above, create a GitHub Epic issue in our repo summarizing the key feature decisions. Break it into 3-4 user stories with acceptance criteria.`
-
-**Expected Behavior:** Copilot CLI would use the meeting context from WorkIQ and create GitHub Issues via GitHub MCP — an Epic issue and 3-4 linked user stories with titles, descriptions, and acceptance criteria derived from the meeting summary.
-
-**Key Demo Point:** Meeting notes → actionable backlog in 60 seconds. No copy-paste, no manual ticket creation. Two MCPs, one command.
+**Key Demo Point:** Meeting decisions captured and structured automatically — no manual note-taking.
 
 ---
 
-### Scenario 2: Architecture Decision → PR Verification (WorkIQ + GitHub PR)
+### Action 2: "Draft a PRD from the meeting"
 
-#### Query 3: "What architecture changes did we agree to?"
+**Command:** `From that meeting, draft a short PRD for the Size & Fit Finder: problem, solution, scope, and a user-story list. Ground it in the transcript.`
 
-**Command:** `What architecture changes did we agree to in the most recent architecture review meeting? Specifically about APIM, API gateway, Service Bus, or infrastructure changes.`
+**Result:** ✅ Copilot produced a grounded PRD.
 
-**Result:** ✅ WorkIQ returned detailed architecture decisions from the Architecture Review
+- **Problem:** Sizing uncertainty drives PDP drop-off and returns.
+- **Solution:** An inline Size & Fit Finder that recommends a size from a few inputs, with a confidence indicator.
+- **Scope (MVP):** Apparel PDP; EU + JP localization; size-chart fallback. Footwear out of scope for v1.
+- **User stories (excerpt):**
+  1. As a shopper, I can enter my height and usual size and get a recommended size.
+  2. As a shopper, I can see a fit-confidence indicator with my recommendation.
+  3. As a shopper in the EU/JP, I see sizes in my local convention.
 
-**Agreed Architecture Changes:**
-
-| Area | Decision |
-|------|----------|
-| **Front Door** | Consolidate ~7 per-app Front Door instances into a single shared instance. Front Door becomes single external entry point with WAF. |
-| **APIM** | Move from multiple legacy APIM instances (Basic/Dev/Standard, V1) to single APIM Premium v2. Use workspaces for logical env separation. Adopt CI/CD-driven management. |
-| **Target Flow** | `Azure Front Door → APIM → Azure Functions / App Services (via Private Endpoints)` — eliminate public, unauthenticated endpoints |
-| **Service Bus** | Move away from Azure Storage Queues/Tables. Adopt Azure Service Bus as standard for async decoupling. "Service bus all the way." |
-| **Infrastructure** | Restructure subscriptions into formal landing-zone model (prod, non-prod, data, sandbox, bakeries, backups). Standardize resource groups and subnets per application. |
-| **Monitoring** | Centralize logging into single Log Analytics workspace. End-to-end traceability across Front Door → APIM → Functions → Service Bus via App Insights correlation. |
-
-**Not Yet Finalized:**
-- Exact Service Bus topology (per-app vs shared namespaces)
-- Final Snowflake migration timing
-- Detailed CI/CD implementation mechanics
+**Key Demo Point:** A first-draft PRD in minutes, grounded in the real conversation.
 
 ---
 
-#### Query 4: "Are there PRs implementing these changes?"
+### Action 3: "Create a GitHub Epic"
 
-**Command:** `Check if there are any open PRs in our repos that relate to the architecture changes we just discussed — like APIM consolidation, Front Door changes, or Service Bus migration`
+**Command:** `Create a GitHub Epic issue in this repo summarizing the Size & Fit Finder feature.`
 
-**Result:** ✅ GitHub MCP searched for matching PRs across repositories
+**Result:** ✅ Epic issue created (e.g., `#[epic]` "Epic: Size & Fit Finder (PDP)") with the PRD summary in the body.
 
-Found **293 PRs** across GitHub matching architecture-related topics. Sample results:
-- **#12** [open] docs(icons): add Azure service icon reference
-- **#1** [open] Add enterprise integration pattern reference library
-- **#1872** [open] IOPLT-1749 - Remove all legacy Assets CDN WEU resources
-- **#1** [open] Add AIL architectural reference: docs, patterns, Azure mapping
-- **#1792** [open] removed api-gateway-platform-wallet-01-uat path based rule
-- **#1813** [open] IOPLT-1632 - Decouple Common - Import Global and Storage in platform
-
-**Key Demo Point:** PMs don't need to chase engineers for status. Query WorkIQ for the decision, then query GitHub for the implementation. Gaps are immediately visible.
+**Key Demo Point:** Meeting notes → a real, trackable backlog item, instantly.
 
 ---
 
-### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma MCP)
+### Action 4: "Break the Epic into user stories"
 
-#### Action 5: "Create training material from multiple sources"
+**Command:** `Break the epic into 3–4 user stories as linked GitHub issues, each with clear acceptance criteria.`
 
-**Step A — Figma MCP standalone:**
+**Result:** ✅ Linked story issues created.
 
-**Command:** `Describe the main dashboard layout and key UI components from this Figma design: https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI`
+| Story | Acceptance criteria (excerpt) |
+|-------|-------------------------------|
+| Size recommendation | Given height + usual size + fit pref, when I submit, then a recommended size is shown within 1s |
+| Fit confidence | The recommendation shows a High/Medium/Low confidence badge |
+| Localization | EU and JP shoppers see sizes in their local convention |
 
-**Result:** ✅ Figma MCP returned design context from the Horizon UI Dashboard
+**Key Demo Point:** A ready-for-work backlog with testable criteria — the same criteria QA will use.
 
-**Dashboard Layout:**
-- **Main Navigation** — Left sidebar with logo, menu items (Dashboard, NFT Marketplace, Tables, Kanban, Profile), and dark mode toggle
-- **Top Bar** — Search input, notifications bell, profile avatar, and breadcrumb navigation
-- **Content Area** — Responsive grid layout with card-based widgets:
-  - Revenue/traffic KPI cards (4-column row)
-  - Line chart for weekly revenue trends
-  - Bar chart for daily traffic breakdown
-  - Data table for check-in status
-  - Task list with completion tracking
+---
 
-**Component Library:** Design system includes buttons, inputs, cards, tables, charts, modals, and navigation components — all using a consistent color palette and 8px spacing grid.
+### Query 5: "Show the epic and stories in GitHub"
 
-**Step B — Three sources, one training doc:**
+**Command:** `Open the epic and its linked user stories and show their acceptance criteria.`
 
-**Command:** `Create a training document outline for our dashboard feature. Pull the product spec from SharePoint via WorkIQ, include the relevant code architecture from our GitHub repo, and use the Figma design for the UI walkthrough sections.`
+**Result:** ✅ Epic + linked stories visible; acceptance criteria copied for the Design and QA acts.
 
-**Result:** ✅ Copilot CLI orchestrated across 3 MCP sources
+**Key Demo Point:** Full traceability from decision to backlog item.
 
-**Training Document Outline Generated:**
+---
 
-1. **Product Overview** *(source: WorkIQ → SharePoint)*
-   - Feature requirements from product spec
-   - Key decisions from architecture review meetings
-   - Target user personas and use cases
+## Act 2: Product Designer
 
-2. **Technical Architecture** *(source: GitHub MCP)*
-   - Repository structure and key modules
-   - API endpoints and data flow
-   - Deployment and infrastructure overview
+### Query 1: "Read the Figma design context"
 
-3. **UI Walkthrough** *(source: Figma MCP)*
-   - Dashboard layout overview (navigation, top bar, content grid)
-   - KPI card components and data binding
-   - Chart widgets — revenue trends, traffic breakdown
-   - Data table interactions and filtering
-   - Responsive breakpoints and mobile adaptation
+**Command:** `Using the Figma file <FIGMA_URL>, describe the PDP — key components, layout, and design tokens.`
 
-4. **Getting Started Guide**
-   - Developer setup instructions
-   - Configuration and environment variables
-   - Common workflows and troubleshooting
+**Result:** ✅ Figma MCP returned real design context.
 
-**Key Demo Point:** Training documentation that used to take a PM 2 days now takes 2 minutes — pulling from SharePoint (WorkIQ MCP), GitHub (GitHub MCP), and Figma (Figma MCP) in one command. Three MCPs, one prompt.
+- **Components:** PDP gallery, buy box, size selector, reviews module, sticky add-to-cart.
+- **Layout:** Two-column desktop (media left, buy box right); single-column mobile.
+- **Tokens:** brand accent, 8px spacing grid, type scale, light/dark support.
+
+**Key Demo Point:** Copilot reads the actual design file — not a screenshot.
+
+---
+
+### Action 2: "Create the screen from a user story"
+
+**Command:** `Using that design system, create the Size & Fit Finder UI for the size-recommendation story. Keep it on-brand.`
+
+**Result:** ✅ Generated an on-brand Size & Fit Finder panel that slots into the buy box — inputs for height/usual size/fit preference, a recommend button, and a result with a confidence badge, using existing tokens.
+
+**Key Demo Point:** From backlog story to a first design in minutes, on-brand by construction.
+
+---
+
+### Action 3: "Iterate the design in natural language"
+
+**Command:** `Tighten spacing to the 8px grid, add an empty state, and make the primary CTA use our brand accent token.`
+
+**Result:** ✅ Updated design — tighter spacing, an empty/first-run state, and a brand-accent CTA. Design system stayed authoritative.
+
+**Key Demo Point:** Faster iteration without brand drift.
+
+---
+
+### Action 4: "Localize across markets"
+
+**Command:** `Generate market-ready variants in French, German, and Japanese, keeping layout integrity for longer strings.`
+
+**Result:** ✅ Three localized variants. German strings (longest) handled without truncation; JP sizing shown in local convention.
+
+**Key Demo Point:** The slowest manual step in global design — localization — done in seconds, on brand.
+
+---
+
+### Action 5: "(Optional) Scaffold front-end code from the design"
+
+**Command:** `Scaffold the front-end component for this screen from the Figma design — match the design tokens.`
+
+**Result:** ✅ A component scaffold consistent with the tokens (skip if low on time).
+
+**Key Demo Point:** Design-to-code hand-off compressed.
+
+---
+
+## Act 3: QA Engineer
+
+### Query 1: "Open the app with Playwright"
+
+**Command:** `Using Playwright, open <APP_URL> and describe the PDP — the interactive elements you can see.`
+
+**Result:** ✅ Playwright launched a browser and reported real elements — size selector, the new **Size & Fit** button, inputs, and the add-to-cart CTA.
+
+**Key Demo Point:** Tests are grounded in the live app.
+
+---
+
+### Action 2: "Generate a Playwright test from acceptance criteria"
+
+**Command:** `Write a Playwright test that verifies: "Given height + usual size + fit pref, when I submit, then a recommended size is shown within 1s." Use resilient selectors.`
+
+**Result:** ✅ Generated `size-fit-finder.spec.ts` targeting real selectors (role/text/testid based).
+
+```ts
+test('recommends a size from shopper inputs', async ({ page }) => {
+  await page.goto(APP_URL);
+  await page.getByRole('button', { name: /size & fit/i }).click();
+  await page.getByLabel('Height').fill('5\'10"');
+  await page.getByLabel('Usual size').selectOption('M');
+  await page.getByRole('button', { name: /recommend/i }).click();
+  await expect(page.getByTestId('recommended-size')).toBeVisible({ timeout: 1000 });
+});
+```
+
+**Key Demo Point:** Coverage generated from the same requirements the PM wrote — no translation gap.
+
+---
+
+### Action 3: "Run the test"
+
+**Command:** `Run this Playwright test and show the result.`
+
+**Result:** ✅ `1 passed` — the test drove the real browser and the recommendation appeared.
+
+**Key Demo Point:** New coverage in minutes, not days.
+
+---
+
+### Action 4: "Break the UI to simulate a change"
+
+**Command:** `Rename the "Size & Fit" button label to "Find my size", save, and re-run the test.`
+
+**Result:** ✅ Test now **fails** — the `getByRole('button', { name: /size & fit/i })` selector no longer matches.
+
+**Key Demo Point:** Every UI change is a maintenance bill on brittle suites.
+
+---
+
+### Action 5: "Self-heal the failing test"
+
+**Command:** `This test is failing after a UI change. Inspect the app with Playwright, find what changed, and fix the test.`
+
+**Result:** ✅ Copilot inspected the live DOM, found the renamed control, updated the selector to `/find my size/i`, and re-ran → `1 passed`.
+
+**Key Demo Point:** Test maintenance — the hidden cost that makes QA the bottleneck — is largely automated.
 
 ---
 
 ## Epilogue: Results Summary
 
-| Section | Queries Run | Tools Used | Status |
-|---------|------------|------------|--------|
-| **Prologue** | 2 (EULA + Calendar) | WorkIQ | ✅ All passed |
-| **Act 1: SWE** | 5 queries | GitHub MCP + WorkIQ | ✅ All returned real data |
-| **Act 2: PM** | 5 queries/actions | WorkIQ + GitHub Issues + GitHub PRs + Figma MCP | ✅ Rich multi-tool results |
-| **Total** | **12 queries** | **3 MCPs orchestrated** | **✅ All successful** |
+| Act | Steps | Tools Used | Status |
+|-----|-------|------------|--------|
+| **Prologue** | EULA + 4 connectors | WorkIQ · GitHub · Figma · Playwright | ✅ |
+| **Act 1: PM** | 5 (summarize → PRD → epic → stories → show) | WorkIQ + GitHub | ✅ |
+| **Act 2: Design** | 5 (read → create → iterate → localize → code) | Figma MCP | ✅ |
+| **Act 3: QA** | 5 (open → generate → run → break → self-heal) | Playwright MCP + GitHub | ✅ |
 
 ### Key Takeaways Demonstrated
 
-1. **Zero Context-Switching** — All queries executed from the terminal, no browser tabs
-2. **Multi-MCP Orchestration** — WorkIQ + GitHub + Figma MCPs auto-routed based on natural language
-3. **Meeting → Action Pipeline** — Decisions captured, backlog created, implementation verified
-4. **Cross-Source Intelligence** — Emails, meetings, PRs, docs, and code unified in one interface
+1. **One Copilot, four connectors** — WorkIQ, GitHub, Figma, Playwright, orchestrated from natural language.
+2. **Meeting → backlog → design → localized → tested** — the whole pipeline, no copy-paste between roles.
+3. **Grounded, not generated** — every artifact traces to a real source (transcript, design file, live app).
+4. **Self-maintaining QA** — tests generated from acceptance criteria and repaired after UI changes.
 
 ---
 
-*Generated by GitHub Copilot CLI + WorkIQ MCP on 2026-04-15*
+*Representative output for the Columbia AI Dev CoP demo. Replace `<FIGMA_URL>` / `<APP_URL>` / repo with your own before presenting.*

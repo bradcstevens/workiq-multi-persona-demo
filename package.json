@@ -1,0 +1,28 @@
+{
+  "name": "workiq-multi-persona-demo",
+  "version": "1.0.0",
+  "description": "A guided demo showing **GitHub Copilot + WorkIQ** working the whole delivery pipeline for three roles:",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bradcstevens/workiq-multi-persona-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bradcstevens/workiq-multi-persona-demo/issues"
+  },
+  "homepage": "https://github.com/bradcstevens/workiq-multi-persona-demo#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "http-server": "^14.1.1"
+  }
+}

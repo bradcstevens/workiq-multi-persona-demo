@@ -1,36 +1,50 @@
-# WorkIQ Multi-Persona Demo
+# WorkIQ Multi-Persona Demo — PM · Design · QA
 
-A guided demo runbook showcasing **WorkIQ MCP + GitHub Copilot CLI** across two personas:
+A guided demo showing **GitHub Copilot + WorkIQ** working the whole delivery pipeline for three roles:
 
-1. **Software Engineer** — PR context, meeting-informed development
-2. **Product Manager** — Multi-tool orchestration (WorkIQ + GitHub Issues + GitHub PRs + Figma MCP)
+1. **Product Manager** — meeting transcript → PRD → epic → user stories (WorkIQ + GitHub)
+2. **Product Designer** — Copilot + Figma: create, iterate, and localize designs (Figma MCP)
+3. **QA Engineer** — Copilot + Playwright: generate and self-heal automated web tests (Playwright MCP)
+
+> Built for the **Columbia Sportswear AI Dev CoP** — "From Prompt to Product."
 
 ## Quick Start
 
-1. Open `DEMO-RUNBOOK.md` — this is the full presenter script
-2. Search for `<!-- CUSTOMIZE -->` markers and adapt queries to your M365 tenant
-3. Ensure you have GitHub Copilot CLI with WorkIQ MCP enabled
-4. Follow the runbook section by section
+1. Read [`WALKTHROUGH.md`](WALKTHROUGH.md) — the click-by-click run sheet with time budgets and fallbacks.
+2. Read [`DEMO-RUNBOOK.md`](DEMO-RUNBOOK.md) — the narrative presenter script (Prologue → PM → Design → QA → Epilogue).
+3. Search for `<!-- CUSTOMIZE -->` markers and adapt queries to your M365 tenant, repo, Figma file, and app.
+4. Present the deck `From-Prompt-to-Product-Columbia-AI-Dev-CoP.pptx` (timed speaker notes included).
 
 ## Prerequisites
 
-- GitHub Copilot CLI installed and authenticated
-- WorkIQ MCP available (EULA not yet accepted — the demo walks through this)
-- Access to a Microsoft 365 tenant with email, calendar, Teams, and SharePoint data
-- A GitHub repository with open PRs and issues (for SWE and PM scenarios)
-- Figma account with access to the [Horizon UI Dashboard](https://www.figma.com/community/file/1120235801955444014) (or your own design file)
-- Figma MCP server configured (see `.vscode/mcp.json`)
+- GitHub Copilot — app, VS Code (agent mode), and CLI, authenticated
+- WorkIQ MCP available (EULA acceptance is walked through in the runbook)
+- Access to a Microsoft 365 tenant with email, calendar, Teams, and SharePoint
+- A GitHub repository with open issues/PRs (for the PM and QA scenarios)
+- **Figma MCP** configured (see `.vscode/mcp.json`) with access to a design file
+- **Playwright MCP** configured (see `.vscode/mcp.json`) + `npx playwright install`
+- A running web app URL for the QA scenario
 
 ## Structure
 
 | Section | Duration | Persona |
 |---------|----------|---------|
 | Prologue: Setup | ~5 min | — |
-| Act 1 | ~10 min | Software Engineer |
-| Act 2 | ~15 min | Product Manager |
+| Act 1 | ~15 min | Product Manager |
+| Act 2 | ~15 min | Product Designer |
+| Act 3 | ~15 min | QA Engineer |
 | Epilogue | ~2 min | — |
+
+## Files
+
+- [`DEMO-RUNBOOK.md`](DEMO-RUNBOOK.md) — presenter script (validated by `tests/validate_runbook.py`)
+- [`WALKTHROUGH.md`](WALKTHROUGH.md) — click-by-click demo run sheet (what to click / say / how long)
+- [`docs/DEMO-OUTPUT.md`](docs/DEMO-OUTPUT.md) — captured/representative demo results (fallback during the live demo)
+- [`docs/dashboard-training-guide.md`](docs/dashboard-training-guide.md) — sample artifact Copilot generates from spec + code + design
+- `.vscode/mcp.json` — Figma + Playwright MCP server config
 
 ## Links
 
-- [WorkIQ MCP GitHub Repo](https://github.com/microsoft/work-iq-mcp)
+- [WorkIQ](https://github.com/microsoft/work-iq)
 - [GitHub Copilot CLI Docs](https://docs.github.com/en/copilot/github-copilot-in-the-cli)
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp)

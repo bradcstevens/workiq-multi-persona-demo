@@ -1,6 +1,7 @@
-# A Day with Copilot CLI + WorkIQ
+# From Prompt to Product — Copilot for PM, Design & QA
 
-> **Guided Demo Runbook** — WorkIQ MCP + GitHub Copilot CLI across Software Engineering and Product Management
+> **Guided Demo Runbook** — GitHub Copilot + WorkIQ across **Product Management, Product Design, and Quality Engineering**
+> Companion to the deck `From-Prompt-to-Product-Columbia-AI-Dev-CoP.pptx` and the click-by-click [`WALKTHROUGH.md`](WALKTHROUGH.md).
 
 ---
 
@@ -8,243 +9,276 @@
 
 | Item | Detail |
 |------|--------|
-| **Audience** | Mixed (technical leaders + developers) |
-| **Duration** | 30–35 minutes |
-| **Prerequisites** | GitHub Copilot CLI installed, WorkIQ MCP available, M365 tenant access, GitHub repo with open PRs/issues |
-| **Data** | Live queries against your M365 tenant |
-| **MCPs Used** | WorkIQ MCP (M365 data) + GitHub MCP (issues/PRs/code) + Figma MCP (design files) |
+| **Audience** | Columbia CDT Engineering CoP — Product Managers, QA Engineers, Designers (developers welcome) |
+| **Duration** | ~55 min presented + Q&A (demo-first) |
+| **Prerequisites** | GitHub Copilot (app + VS Code + CLI), WorkIQ MCP, Figma MCP, Playwright MCP, M365 tenant, a GitHub repo |
+| **Data** | Live queries against your M365 tenant, GitHub repo, Figma file, and a running web app |
+| **MCPs Used** | WorkIQ MCP (M365) + GitHub MCP (issues/PRs/code) + Figma MCP (design) + Playwright MCP (browser) |
 
 **Before the demo:**
-- Search for `<!-- CUSTOMIZE -->` markers and adapt queries to your tenant data
-- Do a dry run of each query to confirm expected outputs
-- Have your GitHub repo open in the terminal working directory
+- Complete the pre-flight checklist in [`WALKTHROUGH.md`](WALKTHROUGH.md) — connectors, data, stage hygiene, fallbacks.
+- Search for `<!-- CUSTOMIZE -->` markers and adapt every query to your tenant/repo/design.
+- Do a dry run of each act; stage captured outputs in [`docs/DEMO-OUTPUT.md`](docs/DEMO-OUTPUT.md).
 
-**Narrative framing:** You are a developer named "Brad" starting your Monday. Instead of context-switching between GitHub, Outlook, Teams, and SharePoint, you stay in the terminal using Copilot CLI as your single pane of glass.
+**Narrative framing:** One AI teammate — GitHub Copilot — works the whole delivery pipeline for three roles.
+A **Product Manager** turns a meeting into a grounded backlog; a **Designer** creates, iterates, and localizes
+from those stories; a **QA Engineer** generates and self-heals tests from the acceptance criteria. The demo thread
+is one feature end-to-end: a **"Size & Fit Finder"** on the product detail page. <!-- CUSTOMIZE: swap the feature -->
 
 ---
 
 ## Prologue: Setup (~5 min)
 
-> *"Before we dive into the day, let's get set up. WorkIQ connects your Microsoft 365 data to Copilot CLI through the Model Context Protocol."*
+> *"Everything you'll see runs against real Microsoft 365, GitHub, Figma, and a live browser — through the Model Context Protocol. Nothing is mocked."*
 
-### Step 1: Accept the WorkIQ EULA
+### Step 1: Accept the WorkIQ EULA (one-time)
 
-🎯 **Goal:** Show the one-time setup process — secure, consent-driven  
-💬 **Talking Point:** "WorkIQ requires explicit consent before accessing any M365 data. This is the EULA acceptance — a one-time step."  
+🎯 **Goal:** Show the secure, consent-driven setup — done once, off the clock.
+💬 **Talking Point:** "WorkIQ requires explicit consent before it touches any M365 data. It's a one-time acceptance."
 ⌨️ **Command:**
 
-> Accept the WorkIQ EULA at https://github.com/microsoft/work-iq-mcp
+> Accept the WorkIQ EULA at https://github.com/microsoft/work-iq
 
-📋 **Expected:** Copilot CLI displays the EULA URL and confirms acceptance  
-🔑 **For Executives:** Enterprise-grade consent model — no data access without explicit opt-in
+📋 **Expected:** Copilot confirms the EULA is accepted and WorkIQ tools are available.
+🔑 **For Executives:** Enterprise consent model — no data access without an explicit, auditable opt-in.
 
-### Step 2: First Query — "Hello World"
+### Step 2: Verify the four connectors
 
-🎯 **Goal:** Verify the connection works with a simple, relatable query  
-💬 **Talking Point:** "Let's verify everything works. We'll ask a simple question about our calendar — something everyone can relate to."  
-⌨️ **Command:**
+🎯 **Goal:** Prove all four MCP sources are live before the demo.
+💬 **Talking Point:** "Four connectors, one Copilot: M365, GitHub, Figma, and the browser."
+⌨️ **Commands:**
 
-> What meetings do I have today?
+> What meetings do I have today? *(WorkIQ / M365)*
+> What issues are open in this repo? *(GitHub)*
+> Describe the components in this Figma file: <FIGMA_URL> *(Figma)* <!-- CUSTOMIZE -->
+> Using Playwright, open <APP_URL> and list the interactive elements *(Playwright)* <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns today's calendar entries with meeting titles, times, and attendees  
-🔑 **For Executives:** Zero configuration — ask a natural language question, get M365 data
+📋 **Expected:** Each returns real data — calendar, issues, design components, page elements.
+🔑 **For Executives:** Zero glue code — natural language in, your systems of record out.
 
-### Step 3: Highlight the MCP Architecture
+### Step 3: Name the pipeline
 
-🎯 **Goal:** Explain how MCP routing works under the hood  
-💬 **Talking Point:** "Notice how Copilot CLI automatically used the WorkIQ MCP tool — it understood the question needed M365 data and routed it through the secure MCP connection. No API keys, no custom code. The Model Context Protocol is doing the orchestration."
+🎯 **Goal:** Set the mental model before the demos.
+💬 **Talking Point:** "Meeting → PRD → Issues → Design → Tests → Ship. The same Copilot picks up work at each stage — no copy-paste between roles."
+🔑 **For Executives:** You're not buying three tools; you're giving one teammate access to the sources of truth you already use.
 
-**Key Value Props to Land:**
-
-| Prop | Message |
-|------|---------|
-| 🔐 Secure by Default | EULA-gated, enterprise auth, no credentials in code |
-| 🔌 Zero Config | MCP auto-discovery — just ask natural language questions |
-| 🧠 Context-Aware | Copilot CLI routes to the right MCP automatically |
-| 💻 Developer-First | Stay in your terminal — no context switching to browser |
-
-> *"Now that we're set up, let's see what a typical Monday looks like..."*
+> *"Let's start where every feature starts — a meeting."*
 
 ---
 
-## Act 1: Software Engineer (~10 min)
+## Act 1: Product Manager (~15 min)
 
-> *"It's Monday morning. Brad is getting ready for standup. Instead of context-switching between GitHub, Outlook, and Teams, he stays in the terminal."*
+> *"The most common PM pain: great decisions happen in meetings, then never make it into the backlog. Let's close that gap live — in the Copilot app, no terminal."*
 
-### Scenario 1: PR & Code Review Context
+#### Query 1: "Summarize last week's product planning meeting" <!-- CUSTOMIZE -->
 
-#### Query 1: "What PRs need my review?"
-
-🎯 **Goal:** Show GitHub MCP integration — pull request awareness in the terminal  
-💬 **Talking Point:** "Copilot CLI pulls from GitHub MCP — same data as github.com but right in your flow. No browser tab needed."  
+🎯 **Goal:** Use WorkIQ to extract decisions, feature requests, and owners from a real meeting.
+💬 **Talking Point:** "I'm not pasting notes — Copilot is reading the actual meeting through WorkIQ."
 ⌨️ **Command:**
 
-> What PRs need my review?
+> Using WorkIQ, summarize last week's product planning meeting — key decisions, feature requests, and owners. <!-- CUSTOMIZE: name the meeting/date -->
 
-📋 **Expected:** GitHub MCP returns a list of open PRs where you are a requested reviewer, with titles, authors, and repo names  
-🔑 **For Executives:** Developer workflow stays in one place — no context switching to GitHub.com
+📋 **Expected:** A structured summary — decisions, feature asks, owners — referencing the transcript.
+🔑 **For Executives:** Meeting decisions are captured automatically — no manual note-taking, nothing lost.
 
-#### Query 2: "Any discussion about the auth refactor PR?" <!-- CUSTOMIZE -->
+#### Action 2: "Draft a PRD from the meeting" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show WorkIQ + GitHub MCP working together — bridging code and communication  
-💬 **Talking Point:** "Here's the magic — WorkIQ bridges the gap between your code and your communication. The decision context that lives in emails and Teams chats is now accessible alongside your PRs."  
+🎯 **Goal:** Turn the transcript into a grounded PRD, not a blank-page generation.
+💬 **Talking Point:** "Problem, solution, scope, and a first user-story list — synthesized from what was actually said."
 ⌨️ **Command:**
 
-> Were there any emails or Teams messages about the auth refactor PR? <!-- CUSTOMIZE -->
+> From that meeting, draft a short PRD for the Size & Fit Finder on the product detail page: problem, solution, scope, and a user-story list. Ground it in the transcript. <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns relevant email threads and Teams messages that mention the PR topic, with summaries  
-🔑 **For Executives:** Decision context that lives in communication is now accessible alongside code — no more "what did we agree on?"
+📋 **Expected:** A PRD with a user-story list; at least one point traces back to a meeting decision.
+🔑 **For Executives:** A first-draft PRD in minutes, grounded in the real conversation — not hallucinated.
 
-#### Query 3: "Summarize what I worked on last week"
+#### Action 3: "Create a GitHub Epic" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show both MCPs auto-orchestrating for standup prep  
-💬 **Talking Point:** "Standup prep in 30 seconds. Both MCPs work together automatically — Copilot CLI decides which tool to call based on the question."  
+🎯 **Goal:** Show Copilot using the GitHub connector to create a real epic issue.
+💬 **Talking Point:** "Now it's using GitHub — two systems, one conversation, zero copy-paste."
 ⌨️ **Command:**
 
-> Summarize what I worked on last week
+> Create a GitHub Epic issue in this repo summarizing the Size & Fit Finder feature. <!-- CUSTOMIZE repo -->
 
-📋 **Expected:** Combined response with GitHub activity (commits, PRs merged/reviewed) and M365 activity (meetings attended, emails sent) from WorkIQ  
-🔑 **For Executives:** Standup prep drops from 30 minutes to 30 seconds
+📋 **Expected:** A new epic issue is created; open the link and show it in GitHub.
+🔑 **For Executives:** Meeting notes become a real, trackable backlog item — instantly.
 
-### Scenario 2: Meeting-Informed Development
+#### Action 4: "Break the Epic into user stories" <!-- CUSTOMIZE -->
 
-#### Query 4: "What did we decide about the database migration?" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show meeting transcripts as a queryable knowledge base  
-💬 **Talking Point:** "Ever had that feeling — 'I know we discussed this, but I can't remember the decision'? WorkIQ makes your meetings queryable. The transcript is searchable, the decisions are extractable."  
+🎯 **Goal:** Generate 3–4 linked user stories with acceptance criteria.
+💬 **Talking Point:** "These acceptance criteria matter — QA will turn them into tests in a few minutes."
 ⌨️ **Command:**
 
-> What did we decide in Friday's architecture review about the database migration? <!-- CUSTOMIZE -->
+> Break the epic into 3–4 user stories as linked GitHub issues, each with clear acceptance criteria. <!-- CUSTOMIZE -->
 
-📋 **Expected:** WorkIQ returns relevant meeting transcript excerpts with the specific decision points highlighted  
-🔑 **For Executives:** Meeting decisions become institutional memory, not tribal knowledge
+📋 **Expected:** 3–4 story issues created and linked to the epic, each with acceptance criteria.
+🔑 **For Executives:** A ready-for-work backlog with testable criteria — from a meeting, in minutes.
 
-#### Query 5: "Action items assigned to me"
+#### Query 5: "Show the epic and stories in GitHub"
 
-🎯 **Goal:** Show action item extraction from meeting context  
-💬 **Talking Point:** "Action items that would otherwise get lost in meeting notes — surfaced right where you're about to start coding."  
+🎯 **Goal:** Prove the output is real and land the hand-off to Design.
+💬 **Talking Point:** "Meeting to backlog in minutes, grounded in the real conversation. Now a designer picks up one of these stories."
 ⌨️ **Command:**
 
-> Are there any action items from that meeting assigned to me?
+> Open the epic and its linked user stories and show their acceptance criteria.
 
-📋 **Expected:** WorkIQ extracts and lists action items from the referenced meeting, filtered to the current user  
-🔑 **For Executives:** Action items don't fall through the cracks
+📋 **Expected:** The epic + linked stories visible in GitHub; copy one story for the next act.
+🔑 **For Executives:** Full traceability from decision to backlog item — institutional memory, not tribal knowledge.
 
-> 💼 **Executive Summary:** *"Your developers spend 30–60 minutes per day context-switching between tools to piece together what they should work on. This reduces that to under 5 minutes — and it's all in the same terminal where they'll write the code."*
+> 💼 **Executive Summary:** *"A PM turned a meeting into a grounded, testable backlog without leaving the chat. Note-taking to backlog drops from a day to a few minutes — and nothing is lost in translation."*
 
 ---
 
-## Act 2: Product Manager (~15 min)
+## Act 2: Product Designer (~15 min)
 
-> *"After standup, Brad puts on his PM hat. Unlike Act 1 where we queried one tool at a time, now we'll see Copilot CLI orchestrate across multiple tools — WorkIQ, GitHub Issues, GitHub PRs, and code — to do real product management work."*
+> *"Same backlog — now a designer picks it up. Copilot reads your Figma files directly, so it can create, iterate, and localize from the exact stories the PM just wrote. We'll work in the VS Code agent."*
 
-### Scenario 1: Meeting → Epic & Stories (WorkIQ + GitHub Issues)
+#### Query 1: "Read the Figma design context" <!-- CUSTOMIZE -->
 
-> 🔀 **Transition:** *"A PM's most common pain: great decisions happen in meetings, but they never make it into the backlog. Let's fix that."*
-
-#### Query 1: "Summarize the product planning meeting" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Use WorkIQ to extract structured decisions and feature requests from a meeting  
-💬 **Talking Point:** "First, we pull the key decisions and feature requests from last week's product meeting. WorkIQ searches the meeting transcript and gives us actionable summaries."  
+🎯 **Goal:** Show Copilot reading the real Figma file through the Figma MCP.
+💬 **Talking Point:** "Figma is a first-class source now — Copilot reads the actual file, not a screenshot."
 ⌨️ **Command:**
 
-> Summarize the key decisions and feature requests from last week's product planning meeting <!-- CUSTOMIZE -->
+> Using the Figma file <FIGMA_URL>, describe the product detail page — key components, layout, and design tokens. <!-- CUSTOMIZE FIGMA_URL -->
 
-📋 **Expected:** WorkIQ returns a structured summary with decisions, feature requests, and owners from the meeting transcript  
-🔑 **For Executives:** Meeting decisions are captured and structured automatically — no manual note-taking required
+📋 **Expected:** Component names, layout structure, and tokens (colors/spacing) from the real file.
+🔑 **For Executives:** Design context is in the loop — not a static image pasted into a doc.
 
-#### Action 2: "Create an Epic and user stories from the meeting" <!-- CUSTOMIZE -->
+#### Action 2: "Create the screen from a user story" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show Copilot CLI using WorkIQ output to create GitHub Issues — multiple MCPs orchestrating together  
-💬 **Talking Point:** "Now here's the magic — we take those meeting decisions and ask Copilot CLI to create a GitHub Epic and break it into user stories. It uses the meeting context from WorkIQ and creates the issues in GitHub. Two MCPs, one command."  
+🎯 **Goal:** Generate an on-brand screen for a PM user story.
+💬 **Talking Point:** "The designer didn't start from zero — they started from the PM's story. Same feature, next stage."
 ⌨️ **Command:**
 
-> Based on the meeting decisions above, create a GitHub Epic issue in our repo summarizing the key feature decisions. Break it into 3-4 user stories with acceptance criteria. <!-- CUSTOMIZE -->
+> Using that design system, create the Size & Fit Finder UI for this user story: "<PASTE PM STORY + acceptance criteria>". Keep it on-brand with existing components and tokens. <!-- CUSTOMIZE -->
 
-📋 **Expected:** Copilot CLI creates a GitHub Epic issue and linked user story issues, with titles, descriptions, and acceptance criteria derived from the meeting summary  
-🔑 **For Executives:** Meeting notes → actionable backlog in 60 seconds. No copy-paste, no manual ticket creation.
+📋 **Expected:** A generated screen/prototype (or component spec + preview) consistent with the design system.
+🔑 **For Executives:** From backlog story to a first design in minutes, on-brand by construction.
 
-> 💼 **Scenario Takeaway:** *"Meetings stop being where decisions go to die. WorkIQ captures the decisions, GitHub MCP creates the backlog. The PM stays in the terminal."*
+#### Action 3: "Iterate the design in natural language"
 
-### Scenario 2: Architecture Decision → PR Verification (WorkIQ + GitHub PR)
-
-> 🔀 **Transition:** *"Next question every PM asks: 'Did the team actually do what we agreed to?' Let's check."*
-
-#### Query 3: "What architecture changes did we agree to?" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Use WorkIQ to retrieve architecture decisions from a meeting  
-💬 **Talking Point:** "We start by pulling the architecture decisions from the most recent review meeting. This gives us the 'what was decided' baseline."  
+🎯 **Goal:** Refine the design conversationally while staying on-brand.
+💬 **Talking Point:** "Iteration in plain language — and the design system stays the source of truth, so it can't drift."
 ⌨️ **Command:**
 
-> What architecture changes did we agree to in the most recent architecture review meeting? <!-- CUSTOMIZE -->
+> Tighten spacing to the 8px grid, add an empty state, and make the primary CTA use our brand accent token.
 
-📋 **Expected:** WorkIQ returns specific architecture decisions from the meeting transcript (e.g., "consolidate APIM," "adopt Service Bus," "standardize on Front Door → APIM → Functions")  
-🔑 **For Executives:** Architecture decisions become trackable commitments, not tribal knowledge
+📋 **Expected:** An updated design reflecting the requested changes.
+🔑 **For Executives:** Faster design cycles without sacrificing brand consistency.
 
-#### Query 4: "Are there PRs implementing these changes?" <!-- CUSTOMIZE -->
+#### Action 4: "Localize across markets" <!-- CUSTOMIZE -->
 
-🎯 **Goal:** Show Copilot CLI cross-referencing WorkIQ meeting context with GitHub PR data  
-💬 **Talking Point:** "Now we ask: are there any open PRs that implement these architecture changes? Copilot CLI takes the decisions from the meeting and searches GitHub for matching PRs. This is accountability — from decision to code."  
+🎯 **Goal:** Generate market-ready variants across languages — the headline for a global brand.
+💬 **Talking Point:** "This is usually the slow, manual hand-off. Every market, same design, no re-drawing."
 ⌨️ **Command:**
 
-> Check if there are any open PRs in our repos that relate to the architecture changes we just discussed — like APIM consolidation, Front Door changes, or Service Bus migration <!-- CUSTOMIZE -->
+> Generate market-ready variants of this screen in French, German, and Japanese, keeping layout integrity for longer strings. <!-- CUSTOMIZE languages -->
 
-📋 **Expected:** GitHub MCP searches for PRs matching the architecture decision topics, returning relevant PRs with their status, or noting gaps where no PR exists yet  
-🔑 **For Executives:** Decisions are tracked from meeting room to pull request — no more "I thought we agreed to do X"
+📋 **Expected:** Localized variants; text expansion handled without breaking layout.
+🔑 **For Executives:** Global-ready design in seconds — the biggest manual cost in a global product org, removed.
 
-> 💼 **Scenario Takeaway:** *"The PM doesn't need to chase engineers for status. They query WorkIQ for the decision, then query GitHub for the implementation. If there's a gap, they know immediately."*
+#### Action 5: "(Optional) Scaffold front-end code from the design"
 
-### Scenario 3: Cross-Source Training Material (WorkIQ + GitHub Code + Figma MCP)
-
-> 🔀 **Transition:** *"Finally, let's tackle something PMs dread: creating training documentation. Usually this means pulling together specs from SharePoint, code examples from GitHub, and design context from Figma — hours of copy-paste. But now Figma has its own MCP server, just like WorkIQ and GitHub. Watch this."*
-
-#### Action 5: "Create training material from multiple sources" <!-- CUSTOMIZE -->
-
-🎯 **Goal:** Show Copilot CLI pulling from 3 MCP sources (WorkIQ for specs, GitHub for code, Figma MCP for design context) to generate a training document outline  
-💬 **Talking Point:** "First, let's see the Figma MCP in action on its own. Then we'll combine all three sources into one training doc."  
+🎯 **Goal:** Show the design → code bridge if time and stability allow.
+💬 **Talking Point:** "When you're ready, the same agent turns the design into front-end code that matches the tokens."
 ⌨️ **Command:**
 
-**Step A — Figma MCP standalone (warm-up):**
+> Scaffold the front-end component for this screen from the Figma design — match the design tokens. <!-- CUSTOMIZE -->
 
-> Describe the main dashboard layout and key UI components from this Figma design: https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI---Trendiest-Open-Source-Admin-Template-Dashboard--Community-?node-id=1-18052 <!-- CUSTOMIZE -->
+📋 **Expected:** A scaffolded component consistent with the design; skip if low on time.
+🔑 **For Executives:** Design-to-code hand-off compressed — fewer round-trips between design and engineering.
 
-💬 *"Just like WorkIQ queries M365 and GitHub MCP queries your repos, the Figma MCP reads your design files. Design context — component names, layout structure, design tokens — right in your terminal."*
+> 💼 **Executive Summary:** *"A designer created, iterated, and localized a feature straight from the PM's backlog. The slowest, most manual part of global design — localization — happened in seconds, on brand."*
 
-**Step B — Three sources, one training doc:**
+---
 
-> Create a training document outline for our dashboard feature. Pull the product spec from SharePoint via WorkIQ, include the relevant code architecture from our GitHub repo, and use the Figma design at https://www.figma.com/design/bs6qCen0doxzQ263AbUqh5/Horizon-UI---Trendiest-Open-Source-Admin-Template-Dashboard--Community-?node-id=1-18052 for the UI walkthrough sections. <!-- CUSTOMIZE -->
+## Act 3: QA Engineer (~15 min)
 
-📋 **Expected:** Copilot CLI produces a structured training document outline that incorporates:
-- Product requirements and context from SharePoint (via WorkIQ MCP)
-- Code architecture and key modules from GitHub (via GitHub MCP)
-- UI component descriptions, layout structure, and design flow (via Figma MCP)  
-🔑 **For Executives:** Training documentation that used to take a PM 2 days now takes 2 minutes — and it's always in sync with the latest spec, code, and design. Three MCP sources, one natural language command.
+> *"The feature is designed and built — now it has to be tested, fast, and kept tested. Copilot drives Playwright to generate tests from the PM's acceptance criteria and repair them when the UI changes. Back in the VS Code agent."*
 
-> 💡 **Key Insight:** *"This is what makes Copilot CLI different for PMs. It's not just one tool — it's an orchestration layer across every source of truth your product team uses. WorkIQ MCP for M365 decisions and docs, GitHub MCP for code and backlog, Figma MCP for design. Three MCPs, all queryable from one terminal, all auto-discovered by the Model Context Protocol."*
+#### Query 1: "Open the app with Playwright" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Show Copilot driving a real browser via the Playwright MCP.
+💬 **Talking Point:** "Copilot is opening the real page and reading the live DOM — not guessing."
+⌨️ **Command:**
+
+> Using Playwright, open <APP_URL> and describe the product detail page — the interactive elements you can see. <!-- CUSTOMIZE APP_URL -->
+
+📋 **Expected:** A launched browser and a list of real elements (buttons, inputs, the Size & Fit control).
+🔑 **For Executives:** Tests are grounded in the live app, not a brittle static script.
+
+#### Action 2: "Generate a Playwright test from acceptance criteria" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Turn a PM story's acceptance criteria into a runnable test — closing the loop.
+💬 **Talking Point:** "The test comes straight from the PM's acceptance criteria — the pipeline comes full circle."
+⌨️ **Command:**
+
+> Write a Playwright test that verifies this acceptance criterion: "<PASTE the PM story's acceptance criteria>". Use resilient selectors. <!-- CUSTOMIZE -->
+
+📋 **Expected:** A generated `*.spec.ts` test targeting real selectors.
+🔑 **For Executives:** Coverage is generated from the same requirements the PM wrote — no translation gap.
+
+#### Action 3: "Run the test"
+
+🎯 **Goal:** Execute the test and show it pass in the browser.
+💬 **Talking Point:** "Green — a test written against the live app, from the acceptance criteria, in minutes."
+⌨️ **Command:**
+
+> Run this Playwright test and show the result.
+
+📋 **Expected:** The test passes (run headed so the room sees the browser drive).
+🔑 **For Executives:** New coverage delivered in minutes, not days of manual scripting.
+
+#### Action 4: "Break the UI to simulate a change" <!-- CUSTOMIZE -->
+
+🎯 **Goal:** Simulate a normal code change that breaks a brittle test.
+💬 **Talking Point:** "Every UI change breaks tests. Let me break it on purpose — this is where brittle suites die."
+⌨️ **Command:**
+
+> Rename the Size & Fit button label (or its data-testid), save, and re-run the test. <!-- CUSTOMIZE selector -->
+
+📋 **Expected:** The test now fails on the changed selector.
+🔑 **For Executives:** This is the real-world tax on QA — every change is a maintenance bill.
+
+#### Action 5: "Self-heal the failing test"
+
+🎯 **Goal:** The showstopper — Copilot inspects the app and repairs the test.
+💬 **Talking Point:** "Watch it diagnose the app, update the selector, and go green again. Coverage that maintains itself."
+⌨️ **Command:**
+
+> This test is failing after a UI change. Inspect the app with Playwright, find what changed, and fix the test.
+
+📋 **Expected:** Copilot inspects, repairs the selector, and re-runs → green.
+🔑 **For Executives:** Test maintenance — the hidden cost that makes QA the bottleneck — is largely automated.
+
+> 💡 **Key Insight:** *"QA generated tests from the PM's acceptance criteria, then healed them after a UI change. The bottleneck becomes a fast, self-maintaining safety net — and the pipeline that started in a meeting comes full circle."*
 
 ---
 
 ## Epilogue: Recap (~2 min)
 
-> *"Let's step back and look at what we just did."*
+> *"Step back and look at what one Copilot just did across three roles."*
 
 ### What We Demonstrated
 
 | Persona | Key Capability | MCPs Used |
 |---------|---------------|-----------|
-| **Software Engineer** | PR context + meeting decisions without leaving the terminal | GitHub MCP + WorkIQ |
-| **Product Manager** | Meeting → backlog, decision → PR tracking, cross-source docs | WorkIQ MCP + GitHub MCP (Issues/PRs) + Figma MCP |
+| **Product Manager** | Meeting → PRD → epic → user stories, grounded in the transcript | WorkIQ + GitHub |
+| **Product Designer** | Create, iterate, and localize from the same stories | Figma MCP (+ WorkIQ/GitHub) |
+| **QA Engineer** | Tests from acceptance criteria that self-heal after UI changes | Playwright MCP + GitHub |
 
 ### The Common Thread
 
-> *"The common thread: **Copilot CLI is an orchestration layer across every tool your team uses.** WorkIQ MCP brings your M365 data — meetings, emails, docs. GitHub MCP brings your code, PRs, and backlog. Figma MCP brings your design context — layouts, components, tokens. Three MCPs, one terminal, zero context-switching."*
+> *"One Copilot, four connectors — WorkIQ for M365, GitHub for the backlog and code, Figma for design, Playwright for the browser. It was the same teammate the whole time. You learn the workflow once; every role picks the front door that fits."*
 
 ### Next Steps
 
-1. **Try it yourself** — This runbook is yours. Adapt the queries to your tenant and walk through it
-2. **Setup guide** — [WorkIQ MCP GitHub repo](https://github.com/microsoft/work-iq-mcp) has full setup documentation
-3. **Go deeper** — We can schedule a follow-up session focused on your specific workflows and use cases
+1. **Turn on the connectors** — Copilot + WorkIQ, Figma, and Playwright (consent-gated, permission-scoped).
+2. **Pick your front door** — PMs & designers: the Copilot app / VS Code agent; power users: the CLI.
+3. **Run the pipeline once** — on one real feature, end to end.
+4. **Pilot with one squad** — measure hours saved on backlog creation, localization, and test upkeep.
+5. **WorkIQ licensing & governance** — Terry to confirm the WorkIQ-via-Copilot billing/access model for the 105 M365 Copilot seats.
 
 ---
 
-*Built with GitHub Copilot CLI + WorkIQ MCP*
+*Built with GitHub Copilot + WorkIQ, Figma, and Playwright MCP. See [`WALKTHROUGH.md`](WALKTHROUGH.md) for the click-by-click run sheet.*

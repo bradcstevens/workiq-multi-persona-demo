@@ -12,8 +12,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_SECTIONS = [
     "Presenter Notes",
     "Prologue: Setup (~5 min)",
-    "Act 1: Software Engineer (~10 min)",
-    "Act 2: Product Manager (~15 min)",
+    "Act 1: Product Manager (~15 min)",
+    "Act 2: Product Designer (~15 min)",
+    "Act 3: QA Engineer (~15 min)",
     "Epilogue: Recap (~2 min)",
 ]
 
@@ -62,7 +63,7 @@ def test_section_order(content: str) -> tuple[bool, str]:
             return False, f"Missing section: '## {expected}'"
         if found[i] != expected:
             return False, f"Section {i+1}: expected '## {expected}', got '## {found[i]}'"
-    return True, "All 5 required ## sections present in correct order"
+    return True, f"All {len(REQUIRED_SECTIONS)} required ## sections present in correct order"
 
 
 def extract_between_sections(content: str, start_title: str, end_title: str) -> str:
@@ -100,8 +101,9 @@ def split_entries_in_section(section: str) -> list[tuple[str, str]]:
 
 def test_required_fields(content: str) -> tuple[bool, str]:
     acts = [
-        ("Act 1: Software Engineer (~10 min)", "Act 2: Product Manager (~15 min)"),
-        ("Act 2: Product Manager (~15 min)", "Epilogue: Recap (~2 min)"),
+        ("Act 1: Product Manager (~15 min)", "Act 2: Product Designer (~15 min)"),
+        ("Act 2: Product Designer (~15 min)", "Act 3: QA Engineer (~15 min)"),
+        ("Act 3: QA Engineer (~15 min)", "Epilogue: Recap (~2 min)"),
     ]
     missing = []
     for start, end in acts:
@@ -138,8 +140,9 @@ def test_markdown_links(content: str) -> tuple[bool, str]:
 
 def test_executive_summaries(content: str) -> tuple[bool, str]:
     acts = [
-        ("Act 1: Software Engineer (~10 min)", "Act 2: Product Manager (~15 min)", "Act 1"),
-        ("Act 2: Product Manager (~15 min)", "Epilogue: Recap (~2 min)", "Act 2"),
+        ("Act 1: Product Manager (~15 min)", "Act 2: Product Designer (~15 min)", "Act 1"),
+        ("Act 2: Product Designer (~15 min)", "Act 3: QA Engineer (~15 min)", "Act 2"),
+        ("Act 3: QA Engineer (~15 min)", "Epilogue: Recap (~2 min)", "Act 3"),
     ]
     missing = []
     for start, end, label in acts:
@@ -183,8 +186,9 @@ def main() -> None:
         lambda: test_runbook_exists(runbook),
         lambda: test_readme_references_runbook(readme),
         lambda: test_section_order(content),
-        lambda: test_act_entry_count(content, "Act 1: Software Engineer (~10 min)", "Act 2: Product Manager (~15 min)", "Act 1"),
-        lambda: test_act_entry_count(content, "Act 2: Product Manager (~15 min)", "Epilogue: Recap (~2 min)", "Act 2"),
+        lambda: test_act_entry_count(content, "Act 1: Product Manager (~15 min)", "Act 2: Product Designer (~15 min)", "Act 1"),
+        lambda: test_act_entry_count(content, "Act 2: Product Designer (~15 min)", "Act 3: QA Engineer (~15 min)", "Act 2"),
+        lambda: test_act_entry_count(content, "Act 3: QA Engineer (~15 min)", "Epilogue: Recap (~2 min)", "Act 3"),
         lambda: test_required_fields(content),
         lambda: test_customize_markers(content),
         lambda: test_markdown_links(content),
